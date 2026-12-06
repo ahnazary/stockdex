@@ -3,8 +3,8 @@
   "name": "stockdex",
   "display_name": "Stockdex",
   "version": "1.6.0",
-  "description": "Read-only stock prices, financial statements, margins, dividends, insider trades and earnings data from Yahoo Finance, Macrotrends, Digrin, Finviz, justETF and Nasdaq.",
-  "long_description": "Stockdex gives Claude 24 read-only tools for public market data from Yahoo Finance, Macrotrends, Digrin, Finviz, justETF and Nasdaq: price history and live quotes, financial statements (5 years from Yahoo Finance or about 15 from Macrotrends), margin history and financial ratios, valuation ratios, company profiles, analyst estimates and earnings dates, earnings surprises and price reactions, revenue by segment and region, holders and insider trades, SEC filings, dividends with payout ratio and growth, splits, options chains, and ETF and fund holdings. No account or API key is needed.\n\n**Privacy:** Stockdex runs on your computer. It sends only ticker symbols, search text and request parameters (such as date range, dataset or metric names) to Yahoo Finance, Macrotrends, Digrin and Finviz, and returns their responses to Claude. It does not collect, store or transmit personal data or conversation content, and it does not use telemetry.\n\n**Example prompts**\n- \"How has Microsoft's stock price moved over the last 6 months?\"\n- \"Show Apple's revenue and net income for the last 15 years.\"\n- \"How has NVIDIA's operating margin changed since 2015?\"\n- \"What is Coca-Cola's payout ratio, and how fast is its dividend growing?\"\n- \"How did Tesla's stock react to its last four earnings reports?\"\n- \"Where does Apple's revenue come from by region?\"\n\nStockdex is not investment advice. Data comes from third-party providers and may be delayed, incomplete, rate-limited or blocked.\n\nStockdex is an independent, unofficial project and is not affiliated with, endorsed by, or sponsored by Yahoo, Nasdaq, Digrin, Macrotrends, JustETF, Finviz or any other data provider. Data belongs to its providers, and you are responsible for following their terms of use. Intended for personal, research and educational use only.",
+  "description": "Read-only stock prices, financial statements, margins, dividends, insider trades and earnings data from Macrotrends, Digrin, Finviz, justETF and Nasdaq.",
+  "long_description": "Stockdex gives Claude 12 read-only tools for public market data from Macrotrends, Digrin, Finviz, justETF and Nasdaq: monthly price history, financial statements (about 15 years), margin history and financial ratios, long quarterly fundamentals, analyst estimates and earnings surprises, earnings price reactions, revenue by segment and region, insider trades, dividends with payout ratio and growth, splits, and European ETF profiles. No account or API key is needed.\n\n**Privacy:** Stockdex runs on your computer. It sends only ticker symbols, ISINs and request parameters (such as date range, dataset or metric names) to Macrotrends, Digrin, Finviz, justETF and Nasdaq, and returns their responses to Claude. It does not collect, store or transmit personal data or conversation content, and it does not use telemetry.\n\n**Example prompts**\n- \"How has Microsoft's stock price moved over the last 10 years?\"\n- \"Show Apple's revenue and net income for the last 15 years.\"\n- \"How has NVIDIA's operating margin changed since 2015?\"\n- \"What is Coca-Cola's payout ratio, and how fast is its dividend growing?\"\n- \"How did Tesla's stock react to its last four earnings reports?\"\n- \"Where does Apple's revenue come from by region?\"\n\nStockdex is not investment advice. Data comes from third-party providers and may be delayed, incomplete, rate-limited or blocked.\n\nStockdex is an independent, unofficial project and is not affiliated with, endorsed by, or sponsored by Nasdaq, Digrin, Macrotrends, justETF, Finviz or any other data provider. Data belongs to its providers, and you are responsible for following their terms of use. Intended for personal, research and educational use only.",
   "author": {
     "name": "Amir Nazary",
     "url": "https://github.com/ahnazary"
@@ -33,106 +33,57 @@
   "tools": [
     {
       "name": "get_prices",
-      "description": "Daily historical open, high, low, close and volume prices for one ticker from Yahoo Finance."
+      "description": "Monthly split-adjusted and unadjusted closing prices for one ticker from Digrin."
     },
     {
       "name": "get_financial_statement",
-      "description": "Annual or quarterly income statement, cash flow or balance sheet figures for one ticker from Yahoo Finance (5 years) or Macrotrends (about 15 years)."
+      "description": "Income statement, cash flow or balance sheet for one ticker from Macrotrends, annual or quarterly, covering about 15 years."
     },
     {
       "name": "get_dividends",
-      "description": "Dividend history from Digrin, or Yahoo Finance as an alternative or fallback."
-    },
-    {
-      "name": "search_ticker",
-      "description": "Find Yahoo Finance ticker symbols for a company name or partial ticker."
-    },
-    {
-      "name": "get_company_profile",
-      "description": "Company profile, key executives and related tickers from Yahoo Finance."
-    },
-    {
-      "name": "get_key_statistics",
-      "description": "Market cap, P/E, beta, 52-week range, margins and analyst price targets from Yahoo Finance."
-    },
-    {
-      "name": "get_valuation_history",
-      "description": "Market cap, enterprise value and valuation ratios over time from Yahoo Finance."
+      "description": "Dividend history for one ticker from Digrin: ex-dividend date, payable date, amount and currency."
     },
     {
       "name": "get_analyst_estimates",
-      "description": "Analyst EPS and revenue estimates, recommendations, rating changes and earnings surprises from Yahoo Finance."
-    },
-    {
-      "name": "get_earnings_calendar",
-      "description": "Next earnings date and estimates, ex-dividend and dividend payment dates from Yahoo Finance."
-    },
-    {
-      "name": "get_holders",
-      "description": "Institutional and fund holders, ownership breakdown and insider transactions from Yahoo Finance."
-    },
-    {
-      "name": "get_sec_filings",
-      "description": "Recent SEC filings with form type, title and links from Yahoo Finance."
-    },
-    {
-      "name": "get_fund_holdings",
-      "description": "Top holdings, sector weights and asset allocation of ETFs and mutual funds from Yahoo Finance."
-    },
-    {
-      "name": "get_fund_profile",
-      "description": "Fund family, category, expense ratio and performance vs category for ETFs and mutual funds from Yahoo Finance."
+      "description": "Analyst EPS forecasts, earnings surprises, P/E and growth forecasts for one US stock from Nasdaq (Zacks consensus)."
     },
     {
       "name": "get_splits",
-      "description": "Stock split history from Yahoo Finance."
-    },
-    {
-      "name": "get_option_expirations",
-      "description": "Listed option expiration dates for one ticker from Yahoo Finance."
+      "description": "Stock split history for one ticker from Digrin."
     },
     {
       "name": "get_etf_profile",
-      "description": "Basics, price, top holdings, countries and sectors of a European ETF by ISIN from justETF."
+      "description": "Profile, holdings and allocations of one European-listed ETF by ISIN from justETF."
     },
     {
       "name": "get_quarterly_fundamentals",
-      "description": "Long quarterly histories of assets, debt, cash flow, income, expenses and shares from Digrin."
-    },
-    {
-      "name": "get_options_chain",
-      "description": "Options chain for one expiration date from Yahoo Finance."
-    },
-    {
-      "name": "get_quotes",
-      "description": "Current quotes for up to 20 symbols from Yahoo Finance."
+      "description": "Long quarterly fundamentals for one stock from Digrin, such as revenue, net income, cash flow, debt and shares outstanding."
     },
     {
       "name": "get_margins_and_ratios",
-      "description": "Gross, operating, EBITDA, pre-tax and net margin history and key financial ratios from Macrotrends."
+      "description": "Margin history and financial ratios for one stock from Macrotrends."
     },
     {
       "name": "get_dividend_metrics",
-      "description": "Dividend payout ratio and growth projections from Digrin, and annual dividend, yield and payout history from Finviz."
+      "description": "Dividend sustainability and growth metrics for one stock from Digrin and Finviz, such as payout ratio, yield and dividend growth."
     },
     {
       "name": "get_revenue_breakdown",
-      "description": "Annual revenue by business segment, region or product from Finviz."
+      "description": "Annual revenue by business segment, region or product for one stock from Finviz."
     },
     {
       "name": "get_insider_trades",
-      "description": "Recent insider buys and sales with price, shares and value from Finviz."
+      "description": "Recent insider transactions for one US stock from Finviz."
     },
     {
       "name": "get_earnings_reaction",
-      "description": "Price reaction to earnings, EPS and revenue surprises, and estimate revisions from Finviz."
+      "description": "How one stock's price moved around past earnings reports, from Finviz."
     }
   ],
   "tools_generated": false,
   "keywords": [
     "stocks",
     "finance",
-    "yahoo-finance",
     "macrotrends",
     "finviz",
     "dividends",
@@ -140,7 +91,6 @@
   ],
   "license": "MIT",
   "privacy_policies": [
-    "https://legal.yahoo.com/us/en/yahoo/privacy/index.html",
     "https://www.macrotrends.net/privacy-policy",
     "https://www.digrin.com/privacy-policy",
     "https://finviz.com/privacy.ashx",

@@ -42,7 +42,7 @@ def test_statement_from_macrotrends(adapter, provider):
 
 def test_statement_rejects_source_argument(adapter):
     with pytest.raises(TypeError):
-        adapter.get_financial_statement("AAPL")
+        adapter.get_financial_statement("AAPL", source="yahoo")
 
 
 def test_macrotrends_metrics_are_case_insensitive_and_missing_warns(adapter):
