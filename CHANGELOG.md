@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0
+
+### Removed
+
+- Yahoo Finance support. This is a breaking change:
+  - The Yahoo Finance data source: all `yahoo_api_*` methods and `plot_yahoo_api_*` plots, and the `yahoo_api_interface` and `yahoo_web_deprecated` modules.
+  - Cash-flow Sankey charts (`sankey_charts`), which used Yahoo Finance data.
+  - The Macrotrends `full_name` property, which looked up the company name on Yahoo Finance. Macrotrends URLs already use `get_company_slug`.
+  - 12 MCP tools: `search_ticker`, `get_quotes`, `get_key_statistics`, `get_valuation_history`, `get_company_profile`, `get_earnings_calendar`, `get_holders`, `get_sec_filings`, `get_option_expirations`, `get_options_chain`, `get_fund_holdings` and `get_fund_profile`. 12 tools remain.
+  - The `source` argument of `get_prices`, `get_financial_statement`, `get_dividends` and `get_splits`; each now uses one provider (Digrin or Macrotrends). The `range` option of `stockdex-claude prices`.
+  - Yahoo-only datasets of `get_analyst_estimates` (`estimates`, `recommendations`, `upgrades_downgrades`, `earnings_history`).
+
+### Changed
+
+- `get_prices` returns monthly prices from Digrin, and `get_financial_statement` returns about 15 years of statements from Macrotrends.
+
 ## 1.6.0
 
 ### Added

@@ -3,12 +3,7 @@
 import argparse
 import sys
 
-from stockdex.claude_adapter import (
-    PRICE_RANGES,
-    STATEMENTS,
-    StockdexAdapter,
-    encode_json,
-)
+from stockdex.claude_adapter import STATEMENTS, StockdexAdapter, encode_json
 
 
 def main(argv=None, adapter=None):
@@ -22,8 +17,6 @@ def main(argv=None, adapter=None):
         command.add_argument(
             "--limit", type=int, default=20, help="1–500 rows, newest first"
         )
-        if name == "prices":
-            command.add_argument("--range", choices=PRICE_RANGES, default="1mo")
         if name == "financial-statement":
             command.add_argument(
                 "--statement", choices=STATEMENTS, default="income_statement"
@@ -34,7 +27,7 @@ def main(argv=None, adapter=None):
             command.add_argument("--start-date")
             command.add_argument("--end-date")
             command.add_argument(
-                "--metrics", nargs="+", help="Up to 20 unprefixed provider metric names"
+                "--metrics", nargs="+", help="Up to 20 Macrotrends row names"
             )
     arguments = vars(parser.parse_args(argv))
     operation = arguments.pop("operation")

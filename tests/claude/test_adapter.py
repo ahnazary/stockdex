@@ -1,16 +1,14 @@
 import json
-from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
 import pytest
 from curl_cffi.requests.exceptions import RequestException
 
-from stockdex import config
 from stockdex.claude_adapter import (
     _PROVIDER_LOCK,
-    DEFAULT_METRICS,
-    StockdexAdapter,
+    MACROTRENDS_DEFAULT_METRICS,
+    STATEMENTS,
     _scalar,
     encode_json,
 )
@@ -22,19 +20,21 @@ from stockdex.exceptions import (
 )
 
 
-def test_default_metrics_are_known():
-    for statement, metrics in DEFAULT_METRICS.items():
-        assert set(metrics) <= set(getattr(config, statement.upper() + "_COLUMNS"))
+def test_default_metrics_cover_every_statement():
+    assert set(MACROTRENDS_DEFAULT_METRICS) == set(STATEMENTS)
 
 
 def test_prices(adapter, provider):
     result = adapter.get_prices("aapl", limit=1)
     assert result["ok"]
     assert result["ticker"] == "AAPL"
-    assert result["source"] == "yahoo_api"
-    assert provider.calls == [{"range": "1mo", "dataGranularity": "1d"}]
-    assert result["records"][0]["timestamp"] == "2026-01-02T00:00:00+00:00"
-    assert result["records"][0]["close"] is None
+    assert result["source"] == "digrin"
+    assert provider.calls == [{"digrin": "price"}]
+    assert result["records"][0] == {
+        "month": "2026-09",
+        "adjusted_price": 255.46,
+        "price": 255.46,
+    }
     assert result["total_rows"] == 2
     assert result["returned_rows"] == 1
     assert result["truncated"]
@@ -80,90 +80,6 @@ def test_reject_limit(adapter, provider, limit):
     assert provider.calls == []
 
 
-def test_reject_price_range(adapter):
-    assert adapter.get_prices("AAPL", range="max")["error"]["code"] == "invalid_input"
-
-
-def test_financials(adapter, provider):
-    result = adapter.get_financial_statement("AAPL")
-    assert result["ok"]
-    assert result["records"][0] == {
-        "date": "2025-12-31",
-        "annualTotalRevenue": 2000,
-        "annualNetIncome": None,
-        "annualBasicEPS": None,
-    }
-    assert "annualBasicEPS" in result["warnings"][0]
-    assert provider.calls[0] == {
-        "frequency": "annual",
-        "format": "raw",
-        "period1": datetime(2021, 10, 3, tzinfo=timezone.utc),
-        "period2": datetime(2026, 10, 3, tzinfo=timezone.utc),
-    }
-
-
-def test_end_date_is_exclusive(adapter):
-    result = adapter.get_financial_statement(
-        "AAPL", start_date="2024-12-31", end_date="2025-12-31"
-    )
-    assert [r["date"] for r in result["records"]] == ["2024-12-31"]
-
-
-def test_leap_year_defaults(provider):
-    adapter = StockdexAdapter(
-        lambda **kw: provider, lambda: datetime(2024, 2, 29, tzinfo=timezone.utc)
-    )
-    result = adapter.get_financial_statement("AAPL")
-    assert result["parameters"]["start_date"] == "2019-02-28"
-    assert provider.calls[0]["period1"].day == 28
-
-
-@pytest.mark.parametrize(
-    "kwargs",
-    [
-        {"statement": "arbitrary_method"},
-        {"frequency": "monthly"},
-        {"start_date": "2026-02-30"},
-        {"end_date": "2027-01-01"},
-        {"end_date": "0001-01-01"},
-        {"start_date": "2026-10-03", "end_date": "2026-10-03"},
-        {"start_date": "2000-01-01"},
-        {"metrics": []},
-        {"metrics": ["NotAMetric"]},
-        {"metrics": "TotalRevenue"},
-        {"metrics": ["TotalRevenue", "TotalRevenue"]},
-    ],
-)
-def test_reject_financial_arguments(adapter, provider, kwargs):
-    assert (
-        adapter.get_financial_statement("AAPL", **kwargs)["error"]["code"]
-        == "invalid_input"
-    )
-    assert not provider.calls
-
-
-@pytest.mark.parametrize(
-    "statement,metric,method",
-    [
-        ("cash_flow", "FreeCashFlow", "yahoo_api_cash_flow"),
-        ("balance_sheet", "TotalAssets", "yahoo_api_balance_sheet"),
-    ],
-)
-def test_statement_dispatch(adapter, provider, monkeypatch, statement, metric, method):
-    calls = []
-
-    def fetch(**kwargs):
-        calls.append(kwargs)
-        return pd.DataFrame({"quarterly" + metric: [12]}, index=["2026-06-30"])
-
-    monkeypatch.setattr(provider, method, fetch)
-    result = adapter.get_financial_statement(
-        "AAPL", statement=statement, frequency="quarterly", metrics=[metric]
-    )
-    assert result["records"][0]["quarterly" + metric] == 12
-    assert calls[0]["format"] == "raw"
-
-
 def test_dividends(adapter):
     result = adapter.get_dividends("AAPL")
     assert result["ok"] and result["source"] == "digrin"
@@ -179,6 +95,11 @@ def test_missing_values(value):
     assert _scalar(value) is None
 
 
+def _replace_property(monkeypatch, provider, name, getter):
+    # FakeTicker exposes provider data as properties, like the real Ticker.
+    monkeypatch.setattr(type(provider), name, property(getter))
+
+
 @pytest.mark.parametrize(
     "error,code",
     [
@@ -192,10 +113,10 @@ def test_missing_values(value):
     ],
 )
 def test_errors_are_sanitized(adapter, provider, monkeypatch, error, code):
-    def fail(**kwargs):
+    def fail(self):
         raise error
 
-    monkeypatch.setattr(provider, "yahoo_api_price", fail)
+    _replace_property(monkeypatch, provider, "digrin_price", fail)
     result = adapter.get_prices("AAPL")
     assert not result["ok"] and result["error"]["code"] == code
     assert "secret" not in encode_json(result)
@@ -210,39 +131,39 @@ def test_busy_does_not_call_provider(adapter, provider):
 
 
 def test_empty_data(adapter, provider, monkeypatch):
-    monkeypatch.setattr(provider, "yahoo_api_price", lambda **kw: pd.DataFrame())
-    assert adapter.get_prices("AAPL")["error"]["code"] == "no_data"
-
-
-def test_unavailable_price_placeholder_is_no_data(adapter, provider, monkeypatch):
-    unavailable = "Data Not Available"
-    frame = pd.DataFrame(
-        {
-            column: [unavailable]
-            for column in ("timestamp", "open", "high", "low", "close", "volume")
-        }
-    ).assign(currency="USD")
-    monkeypatch.setattr(provider, "yahoo_api_price", lambda **kw: frame)
+    _replace_property(
+        monkeypatch, provider, "digrin_price", lambda self: pd.DataFrame()
+    )
     assert adapter.get_prices("AAPL")["error"]["code"] == "no_data"
 
 
 def test_byte_budget(adapter, provider, monkeypatch):
-    original = provider.yahoo_api_price
-
-    def large(**kwargs):
-        frame = original(**kwargs)
-        frame["exchangeName"] = "x" * 150_000
-        return frame
-
-    monkeypatch.setattr(provider, "yahoo_api_price", large)
-    result = adapter.get_prices("AAPL")
+    large = pd.DataFrame(
+        {
+            "Ex-dividend date": ["2025-01-02", "2026-01-02"],
+            "Payable date": ["2025-01-10", "2026-01-10"],
+            "Dividend amount (change)": ["x" * 150_000, "y" * 150_000],
+        }
+    )
+    _replace_property(monkeypatch, provider, "digrin_dividend", lambda self: large)
+    result = adapter.get_dividends("AAPL")
     assert result["ok"] and result["truncated"]
     assert result["returned_rows"] == 1
     assert len(encode_json(result).encode()) <= 256 * 1024
 
 
 def test_caller_parameters_are_not_mutated(adapter):
-    parameters = {"range": "1mo", "limit": 5}
-    result = adapter._request("prices", "AAPL", parameters)
-    assert result["parameters"]["interval"] == "1d"
-    assert parameters == {"range": "1mo", "limit": 5}
+    parameters = {
+        "statement": "income_statement",
+        "frequency": "annual",
+        "start_date": None,
+        "end_date": None,
+        "metrics": None,
+        "limit": 5,
+    }
+    original = dict(parameters)
+    result = adapter._request("financial_statement", "AAPL", parameters)
+    assert result["parameters"]["metrics"] == (
+        MACROTRENDS_DEFAULT_METRICS["income_statement"]
+    )
+    assert parameters == original

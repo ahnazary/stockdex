@@ -35,17 +35,6 @@ class MacrotrendsInterface(TickerBase):
         self.ticker = ticker
         self.security_type = security_type
 
-    @property
-    @instance_cache
-    def full_name(self) -> str:
-        """
-        Retrieve the full name of the security as a URL slug, e.g. "apple-inc"
-        """
-        name = self.yahoo_api_company_name()
-        name = re.sub(r"[^\w\s-]", "", name).strip()
-
-        return re.sub(r"\s+", "-", name).lower()
-
     def _find_table_in_url(
         self, text_to_look_for: str, soup: BeautifulSoup
     ) -> pd.DataFrame:
