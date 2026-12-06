@@ -42,13 +42,11 @@ def test_statement_from_macrotrends(adapter, provider):
 
 def test_statement_rejects_source_argument(adapter):
     with pytest.raises(TypeError):
-        adapter.get_financial_statement("AAPL", source="yahoo")
+        adapter.get_financial_statement("AAPL", source="macrotrends")
 
 
 def test_macrotrends_metrics_are_case_insensitive_and_missing_warns(adapter):
-    result = adapter.get_financial_statement(
-        "AAPL", metrics=["revenue", "Goodwill"]
-    )
+    result = adapter.get_financial_statement("AAPL", metrics=["revenue", "Goodwill"])
     assert result["ok"]
     assert result["columns"] == ["date", "revenue", "Goodwill"]
     assert result["records"][0]["Goodwill"] is None

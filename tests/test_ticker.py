@@ -16,7 +16,9 @@ def test_get_response(ticker, expected_response):
     ticker = Ticker(ticker=ticker)
 
     # Send an HTTP GET request to the website
-    response = ticker.get_response(f"https://www.digrin.com/stocks/detail/{ticker.ticker}/")
+    response = ticker.get_response(
+        f"https://www.digrin.com/stocks/detail/{ticker.ticker}/"
+    )
 
     # Check if the response is as expected
     assert response.status_code == expected_response

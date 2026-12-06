@@ -45,7 +45,7 @@ Requires [uv](https://docs.astral.sh/uv/). In Claude Code:
 ## What the plugin runs, sends and stores
 
 - **Runs:** the MCP server starts locally with
-  `uvx --from "stockdex[mcp]==1.6.0" stockdex-mcp`, which installs the pinned
+  `uvx --from "stockdex[mcp]==2.0.0" stockdex-mcp`, which installs the pinned
   Stockdex release from PyPI.
 - **Sends:** only ticker symbols, ISINs and request parameters (date range,
   statement type, metric names, dataset, row limit) to Macrotrends

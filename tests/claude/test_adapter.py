@@ -131,7 +131,9 @@ def test_busy_does_not_call_provider(adapter, provider):
 
 
 def test_empty_data(adapter, provider, monkeypatch):
-    _replace_property(monkeypatch, provider, "digrin_price", lambda self: pd.DataFrame())
+    _replace_property(
+        monkeypatch, provider, "digrin_price", lambda self: pd.DataFrame()
+    )
     assert adapter.get_prices("AAPL")["error"]["code"] == "no_data"
 
 
