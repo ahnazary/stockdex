@@ -1,4 +1,4 @@
-"""Offline tests for the Macrotrends statement source and margins/ratios tool."""
+"""Offline tests for the Macrotrends statement and margins/ratios tools."""
 
 import pytest
 
@@ -12,7 +12,7 @@ from stockdex.exceptions import ProviderBlockedError
 
 
 def test_statement_from_macrotrends(adapter, provider):
-    result = adapter.get_financial_statement("AAPL", source="macrotrends")
+    result = adapter.get_financial_statement("AAPL")
     assert result["ok"]
     assert result["source"] == "macrotrends"
     assert (
@@ -40,15 +40,14 @@ def test_statement_from_macrotrends(adapter, provider):
     }
 
 
-def test_statement_source_default_is_yahoo(adapter):
-    result = adapter.get_financial_statement("AAPL")
-    assert result["source"] == "yahoo_api"
-    assert result["parameters"]["source"] == "yahoo"
+def test_statement_rejects_source_argument(adapter):
+    with pytest.raises(TypeError):
+        adapter.get_financial_statement("AAPL")
 
 
 def test_macrotrends_metrics_are_case_insensitive_and_missing_warns(adapter):
     result = adapter.get_financial_statement(
-        "AAPL", source="macrotrends", metrics=["revenue", "Goodwill"]
+        "AAPL", metrics=["revenue", "Goodwill"]
     )
     assert result["ok"]
     assert result["columns"] == ["date", "revenue", "Goodwill"]
@@ -58,9 +57,7 @@ def test_macrotrends_metrics_are_case_insensitive_and_missing_warns(adapter):
 
 
 def test_macrotrends_unknown_metrics_only_is_no_data(adapter):
-    result = adapter.get_financial_statement(
-        "AAPL", source="macrotrends", metrics=["TotalRevenue"]
-    )
+    result = adapter.get_financial_statement("AAPL", metrics=["TotalRevenue"])
     assert result["error"]["code"] == "no_data"
     # The caller still learns which row names Macrotrends has.
     assert any(
@@ -72,7 +69,6 @@ def test_macrotrends_unknown_metrics_only_is_no_data(adapter):
 def test_macrotrends_date_window(adapter):
     result = adapter.get_financial_statement(
         "AAPL",
-        source="macrotrends",
         start_date="2024-01-01",
         end_date="2025-09-30",
     )
@@ -82,27 +78,26 @@ def test_macrotrends_date_window(adapter):
 @pytest.mark.parametrize(
     "kwargs",
     [
-        {"source": "finviz"},
+        {"statement": "financials"},
+        {"frequency": "monthly"},
         {"metrics": ["<script>"]},
         {"metrics": []},
+        {"metrics": "Revenue"},
         {"metrics": ["Revenue", "Revenue"]},
+        {"start_date": "2026-02-30"},
         {"end_date": "2027-01-01"},
         {"start_date": "2025-01-01", "end_date": "2024-01-01"},
     ],
 )
 def test_macrotrends_rejects_bad_arguments(adapter, provider, kwargs):
-    kwargs.setdefault("source", "macrotrends")
     result = adapter.get_financial_statement("AAPL", **kwargs)
     assert result["error"]["code"] == "invalid_input"
     assert not provider.calls
-    if kwargs["source"] == "macrotrends":
-        assert result["source"] == "macrotrends"
+    assert result["source"] == "macrotrends"
 
 
 def test_macrotrends_window_is_not_limited_to_five_years(adapter):
-    result = adapter.get_financial_statement(
-        "AAPL", source="macrotrends", start_date="2010-01-01"
-    )
+    result = adapter.get_financial_statement("AAPL", start_date="2010-01-01")
     assert result["ok"]
 
 
@@ -156,7 +151,7 @@ def test_blocked_macrotrends_reports_provider_blocked(adapter, provider, monkeyp
         raise ProviderBlockedError("https://www.macrotrends.net/secret", 403)
 
     monkeypatch.setattr(provider, "macrotrends_income_statement", blocked)
-    result = adapter.get_financial_statement("AAPL", source="macrotrends")
+    result = adapter.get_financial_statement("AAPL")
     assert result["error"]["code"] == "provider_blocked"
     assert result["source"] == "macrotrends"
     assert "secret" not in str(result)

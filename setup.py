@@ -29,7 +29,7 @@ setup(
     python_requires=">=3.9",
     author="Amir Nazary",
     author_email="ah.nazary.aghchemazary@gmail.com",
-    description="A package to get stock data from Yahoo Finance",
+    description="A package to get stock data from public financial data sources",
     long_description=(ROOT / "README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     url="https://github.com/ahnazary/stockdex",

@@ -1,7 +1,7 @@
 Digrin
 =======
 
-Data on the Digrin website includes all historical data of the stock in certain categories, unlike Yahoo Finance which only provides the last 5 years or last 4 quarters of data at most.  
+Data on the Digrin website includes all historical data of the stock in certain categories, often going back decades.  
 
 Below are some examples of the data that can be retrieved from Digrin through Stockdex.
 

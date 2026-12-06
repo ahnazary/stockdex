@@ -32,7 +32,7 @@ For an offline run, use the fixture-based suites:
 
 .. code-block:: bash
 
-   pytest -q tests/claude tests/test_yahoo_web_deprecated.py
+   pytest -q tests/claude
 
 Code style
 ----------
