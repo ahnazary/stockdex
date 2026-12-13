@@ -207,7 +207,6 @@
   <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="data_sources.html">Data Sources</a><input aria-label="Toggle navigation of Data Sources" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/yahoo_api_doc.html">Yahoo Finance (API)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/finviz_doc.html">Finviz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/digrin_doc.html">Digrin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/macrotrends_doc.html">Macrotrends</a></li>
@@ -216,10 +215,8 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="plots_and_figures.html">Plots and figures</a><input aria-label="Toggle navigation of Plots and figures" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/macrotrends_plots.html">Macrotrends Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/yahoo_api_plots.html">Yahoo API Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/digrin_plots.html">Digrin Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/finviz_plots.html">Finviz Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/sankey_charts.html">Sankey charts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/building_dash_apps.html">Building dashboards with multiple plots</a></li>
 </ul>
 </li>
@@ -274,7 +271,7 @@
         <article role="main" id="furo-main-content">
           <section id="stockdex">
 <h1>Stockdex<a class="headerlink" href="#stockdex" title="Link to this heading">¶</a></h1>
-<p class="lead">Financial data from Yahoo Finance, Digrin, Finviz, Macrotrends and justETF
+<p class="lead">Financial data from Digrin, Finviz, Macrotrends, Nasdaq and justETF
 as pandas DataFrames and Plotly figures, in one <code class="docutils literal notranslate"><span class="pre">Ticker</span></code> object.</p>
 <a class="reference external image-reference" href="https://pypi.org/project/stockdex/"><img alt="PyPI version" src="https://badge.fury.io/py/stockdex.svg" />
 </a>
@@ -316,29 +313,19 @@ start the MCP server.</p>
 
 <span class="n">ticker</span> <span class="o">=</span> <span class="n">Ticker</span><span class="p">(</span><span class="n">ticker</span><span class="o">=</span><span class="s2">"NVDA"</span><span class="p">)</span>
 
-<span class="n">income</span> <span class="o">=</span> <span class="n">ticker</span><span class="o">.</span><span class="n">yahoo_api_income_statement</span><span class="p">(</span><span class="n">frequency</span><span class="o">=</span><span class="s2">"quarterly"</span><span class="p">)</span>
-<span class="n">prices</span> <span class="o">=</span> <span class="n">ticker</span><span class="o">.</span><span class="n">yahoo_api_price</span><span class="p">(</span><span class="nb">range</span><span class="o">=</span><span class="s2">"1y"</span><span class="p">,</span> <span class="n">dataGranularity</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">)</span>
+<span class="n">income</span> <span class="o">=</span> <span class="n">ticker</span><span class="o">.</span><span class="n">macrotrends_income_statement</span><span class="p">(</span><span class="n">frequency</span><span class="o">=</span><span class="s2">"quarterly"</span><span class="p">)</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="n">ticker</span><span class="o">.</span><span class="n">digrin_price</span>
 <span class="n">dividends</span> <span class="o">=</span> <span class="n">ticker</span><span class="o">.</span><span class="n">digrin_dividend</span>
-<span class="n">ticker</span><span class="o">.</span><span class="n">plot_yahoo_api_income_statement</span><span class="p">()</span>
+<span class="n">ticker</span><span class="o">.</span><span class="n">plot_macrotrends_income_statement</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>Every method name starts with its data source, e.g. <code class="docutils literal notranslate"><span class="pre">yahoo_api_*</span></code> or
+<p>Every method name starts with its data source, e.g. <code class="docutils literal notranslate"><span class="pre">macrotrends_*</span></code> or
 <code class="docutils literal notranslate"><span class="pre">finviz_*</span></code>, so you always know where the numbers come from.</p>
 </section>
 <section id="data-sources">
 <h2>Data sources<a class="headerlink" href="#data-sources" title="Link to this heading">¶</a></h2>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Yahoo Finance</div>
-<p class="sd-card-text">Prices, statements, valuation, profile, analyst estimates, holders,
-SEC filings, funds, options and search.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="readme_files/raw_dataframes/yahoo_api_doc.html"><span class="doc">Yahoo Finance (API)</span></a></div>
-</div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
@@ -402,30 +389,20 @@ Charts</div>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="plots_and_figures.html"><span class="doc">Plots and figures</span></a></div>
 </div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Sankey and dashboards</div>
-<p class="sd-card-text">Cash-flow Sankey charts and multi-plot Dash apps.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="readme_files/plots_and_figures/sankey_charts.html"><span class="doc">Sankey charts</span></a></div>
-</div>
 </div>
 </div>
 </section>
 <section id="disclaimer">
 <h2>Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading">¶</a></h2>
 <p>Stockdex is an independent, unofficial open-source project. It is <strong>not
-affiliated with, endorsed by, or sponsored by Yahoo, Nasdaq, Digrin,
-Macrotrends, JustETF, Finviz</strong> or any other data provider it supports. All
-product names, trademarks and registered trademarks (including “Yahoo” and
-“Yahoo Finance”) belong to their respective owners and are used here only to
+affiliated with, endorsed by, or sponsored by Nasdaq, Digrin, Macrotrends,
+justETF, Finviz</strong> or any other data provider it supports. All product names
+and trademarks belong to their respective owners and are used here only to
 identify the data sources.</p>
 <p>Stockdex does not host, store or redistribute any data. All data belongs to its
 respective providers, and you are responsible for complying with each
-provider’s terms of use (e.g. <a class="reference external" href="https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html">Yahoo’s Terms of Service</a>). Stockdex is
-intended for personal, research and educational use only.</p>
+provider’s terms of use. Stockdex is intended for personal, research and
+educational use only.</p>
 <div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">

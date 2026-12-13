@@ -207,7 +207,6 @@
   <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="data_sources.html">Data Sources</a><input aria-label="Toggle navigation of Data Sources" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/yahoo_api_doc.html">Yahoo Finance (API)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/finviz_doc.html">Finviz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/digrin_doc.html">Digrin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/macrotrends_doc.html">Macrotrends</a></li>
@@ -216,10 +215,8 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="plots_and_figures.html">Plots and figures</a><input aria-label="Toggle navigation of Plots and figures" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/macrotrends_plots.html">Macrotrends Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/yahoo_api_plots.html">Yahoo API Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/digrin_plots.html">Digrin Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/finviz_plots.html">Finviz Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/sankey_charts.html">Sankey charts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/building_dash_apps.html">Building dashboards with multiple plots</a></li>
 </ul>
 </li>
@@ -297,1101 +294,6 @@ below are the mixins it is built from, one per data source.</p>
 </ul>
 </dd>
 </dl>
-</dd></dl>
-
-</section>
-<section id="yahoo-finance">
-<h2>Yahoo Finance<a class="headerlink" href="#yahoo-finance" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">stockdex.yahoo_api_interface.</span></span><span class="sig-name descname"><span class="pre">YahooAPI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">security_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'stock'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'yahoo_api'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ticker</strong> (<em>str</em>)</p></li>
-<li><p><strong>isin</strong> (<em>str</em>)</p></li>
-<li><p><strong>security_type</strong> (<em>Literal</em><em>[</em><em>'stock'</em><em>, </em><em>'etf'</em><em>, </em><em>'cryptocurrency'</em><em>, </em><em>'index'</em><em>, </em><em>'commodity'</em><em>]</em>)</p></li>
-<li><p><strong>data_source</strong> (<em>Literal</em><em>[</em><em>'yahoo_api'</em><em>, </em><em>'justetf'</em><em>, </em><em>'digrin'</em><em>, </em><em>'finviz'</em><em>, </em><em>'macrotrends'</em><em>, </em><em>'nasdaq'</em><em>]</em>)</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.today">
-<span class="sig-name descname"><span class="pre">today</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">datetime.datetime(2026,</span> <span class="pre">11,</span> <span class="pre">18,</span> <span class="pre">18,</span> <span class="pre">30,</span> <span class="pre">4,</span> <span class="pre">196123)</span></span><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.today" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.five_years_ago">
-<span class="sig-name descname"><span class="pre">five_years_ago</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">datetime.datetime(2021,</span> <span class="pre">11,</span> <span class="pre">18,</span> <span class="pre">18,</span> <span class="pre">30,</span> <span class="pre">4,</span> <span class="pre">196123)</span></span><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.five_years_ago" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_price">
-<span class="sig-name descname"><span class="pre">yahoo_api_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1d'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataGranularity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1m'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_price" title="Link to this definition">¶</a></dt>
-<dd><p>Get the price data for the stock</p>
-<section id="args">
-<h3>Args:<a class="headerlink" href="#args" title="Link to this heading">¶</a></h3>
-<p>range (str): The range of the price data to retrieve
-valid values are “1d”, “5d”, “1mo”, “3mo”, “6mo”, “1y”, “2y”, “5y”, “10y”, “ytd”, “max”</p>
-<p>dataGranularity (str): The granularity of the data to retrieve (interval)
-valid values are “1m”, “2m”, “5m”, “15m”, “30m”, “60m”, “90m”, “1h”, “1d”, “5d”, “1wk”, “1mo”, “3mo””  # noqa: E501</p>
-</section>
-<section id="returns">
-<h3>Returns:<a class="headerlink" href="#returns" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The price data</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>range</strong> (<em>Literal</em><em>[</em><em>'1d'</em><em>, </em><em>'5d'</em><em>, </em><em>'1mo'</em><em>, </em><em>'3mo'</em><em>, </em><em>'6mo'</em><em>, </em><em>'1y'</em><em>, </em><em>'2y'</em><em>, </em><em>'5y'</em><em>, </em><em>'10y'</em><em>, </em><em>'ytd'</em><em>, </em><em>'max'</em><em>]</em>)</p></li>
-<li><p><strong>dataGranularity</strong> (<em>Literal</em><em>[</em><em>'1m'</em><em>, </em><em>'2m'</em><em>, </em><em>'5m'</em><em>, </em><em>'15m'</em><em>, </em><em>'30m'</em><em>, </em><em>'60m'</em><em>, </em><em>'90m'</em><em>, </em><em>'1h'</em><em>, </em><em>'1d'</em><em>, </em><em>'5d'</em><em>, </em><em>'1wk'</em><em>, </em><em>'1mo'</em><em>, </em><em>'3mo'</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_current_trading_period">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">yahoo_api_current_trading_period</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_current_trading_period" title="Link to this definition">¶</a></dt>
-<dd><p>Get the current trading period for the stock</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_income_statement">
-<span class="sig-name descname"><span class="pre">yahoo_api_income_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fmt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_income_statement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_income_statement" title="Link to this definition">¶</a></dt>
-<dd><p>Get the income statement for the stock</p>
-<section id="id1">
-<h3>Args:<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
-<p>frequency (str): The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p>
-<p>format (str): The format of the data to retrieve
-valid values are “fmt”, “raw”
-if “fmt” is used, the data will be in a human readable format, e.g. 1B
-if “raw” is used, the data will be in a raw format, e.g. 1000000000</p>
-<p>period1 (datetime): The start date of the data to retrieve
-default is five years ago as that is the maximum period the API supports data retrieval for</p>
-<p>period2 (datetime): The end date of the data to retrieve
-default is the current date</p>
-</section>
-<section id="id2">
-<h3>Returns:<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The income statement data</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>Literal</em><em>[</em><em>'annual'</em><em>, </em><em>'quarterly'</em><em>]</em>)</p></li>
-<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_cash_flow">
-<span class="sig-name descname"><span class="pre">yahoo_api_cash_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fmt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_cash_flow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_cash_flow" title="Link to this definition">¶</a></dt>
-<dd><p>Get the cash flow statement for the stock</p>
-<section id="id3">
-<h3>Args:<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>frequency (str): The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p>
-<p>format (str): The format of the data to retrieve
-valid values are “fmt”, “raw”
-if “fmt” is used, the data will be in a human readable format, e.g. 1B
-if “raw” is used, the data will be in a raw format, e.g. 1000000000</p>
-<p>period1 (datetime): The start date of the data to retrieve
-default is five years ago as that is the maximum period the API supports data retrieval for</p>
-<p>period2 (datetime): The end date of the data to retrieve
-default is the current date</p>
-</section>
-<section id="id4">
-<h3>Returns:<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The cash flow statement data</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>Literal</em><em>[</em><em>'annual'</em><em>, </em><em>'quarterly'</em><em>]</em>)</p></li>
-<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_balance_sheet">
-<span class="sig-name descname"><span class="pre">yahoo_api_balance_sheet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fmt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_balance_sheet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_balance_sheet" title="Link to this definition">¶</a></dt>
-<dd><p>Get the balance sheet for the stock</p>
-<section id="id5">
-<h3>Args:<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>frequency (str): The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p>
-<p>format (str): The format of the data to retrieve
-valid values are “fmt”, “raw”
-if “fmt” is used, the data will be in a human readable format, e.g. 1B
-if “raw” is used, the data will be in a raw format, e.g. 1000000000</p>
-<p>period1 (datetime): The start date of the data to retrieve
-default is five years ago as that is the maximum period the API supports data retrieval for</p>
-<p>period2 (datetime): The end date of the data to retrieve
-default is the current date</p>
-</section>
-<section id="id6">
-<h3>Returns:<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The balance sheet data</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>Literal</em><em>[</em><em>'annual'</em><em>, </em><em>'quarterly'</em><em>]</em>)</p></li>
-<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_financials">
-<span class="sig-name descname"><span class="pre">yahoo_api_financials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fmt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_financials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_financials" title="Link to this definition">¶</a></dt>
-<dd><p>Get the financials for the stock</p>
-<section id="id7">
-<h3>Args:<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
-<p>frequency (str): The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p>
-<p>format (str): The format of the data to retrieve
-valid values are “fmt”, “raw”
-if “fmt” is used, the data will be in a human readable format, e.g. 1B
-if “raw” is used, the data will be in a raw format, e.g. 1000000000</p>
-<p>period1 (datetime): The start date of the data to retrieve
-default is five years ago as that is the maximum period the API supports data retrieval for</p>
-<p>period2 (datetime): The end date of the data to retrieve
-default is the current date</p>
-</section>
-<section id="id8">
-<h3>Returns:<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The financials data</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>Literal</em><em>[</em><em>'annual'</em><em>, </em><em>'quarterly'</em><em>]</em>)</p></li>
-<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_valuation_measures">
-<span class="sig-name descname"><span class="pre">yahoo_api_valuation_measures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quarterly'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fmt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_valuation_measures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_valuation_measures" title="Link to this definition">¶</a></dt>
-<dd><p>Get valuation measures over time for the stock</p>
-<p>Columns are market cap, enterprise value, trailing and forward P/E,
-PEG, price/sales, price/book, EV/revenue and EV/EBITDA, each prefixed
-with the frequency (e.g. <code class="docutils literal notranslate"><span class="pre">quarterlyPeRatio</span></code>).</p>
-<section id="id9">
-<h3>Args:<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
-<p>frequency (str): The frequency of the data to retrieve
-valid values are “annual”, “quarterly”, “trailing”
-“trailing” returns recent daily snapshots (trailing twelve months)</p>
-<p>format (str): The format of the data to retrieve
-valid values are “fmt”, “raw”
-if “fmt” is used, the data will be in a human readable format, e.g. 1B
-if “raw” is used, the data will be in a raw format, e.g. 1000000000</p>
-<p>period1 (datetime): The start date of the data to retrieve
-default is five years ago</p>
-<p>period2 (datetime): The end date of the data to retrieve
-default is the current date</p>
-</section>
-<section id="id10">
-<h3>Returns:<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The valuation measures, indexed by as-of date</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>Literal</em><em>[</em><em>'annual'</em><em>, </em><em>'quarterly'</em><em>, </em><em>'trailing'</em><em>]</em>)</p></li>
-<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.build_url">
-<span class="sig-name descname"><span class="pre">build_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desired_entity</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.build_url"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.build_url" title="Link to this definition">¶</a></dt>
-<dd><p>Build the URL for the income statement, balance sheet, and cash flow statement</p>
-<section id="id11">
-<h3>Args:<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
-<dl class="simple">
-<dt>frequency: str</dt><dd><p>The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p>
-</dd>
-<dt>period1: datetime</dt><dd><p>The start date of the data to retrieve</p>
-</dd>
-<dt>period2: datetime</dt><dd><p>The end date of the data to retrieve</p>
-</dd>
-<dt>desired_entity: str</dt><dd><p>The entity to retrieve the data for</p>
-</dd>
-</dl>
-</section>
-<section id="id12">
-<h3>Returns:<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
-<p>str: The URL to retrieve the data from</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>str</em>)</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>desired_entity</strong> (<em>str</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.extract_dataframe">
-<span class="sig-name descname"><span class="pre">extract_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fmt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.extract_dataframe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.extract_dataframe" title="Link to this definition">¶</a></dt>
-<dd><p>Extract the dataframes from the response</p>
-<section id="id13">
-<h3>Args:<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
-<dl class="simple">
-<dt>response: dict</dt><dd><p>The response from the API</p>
-</dd>
-<dt>format: str</dt><dd><p>The format of the data to retrieve</p>
-</dd>
-</dl>
-</section>
-<section id="id14">
-<h3>Returns:<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: The data in a dataframe</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_dividends">
-<span class="sig-name descname"><span class="pre">yahoo_api_dividends</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'max'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_dividends"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_dividends" title="Link to this definition">¶</a></dt>
-<dd><p>Get the dividend history from Yahoo Finance</p>
-<section id="id15">
-<h3>Args:<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
-<p>range (str): The range of history to retrieve
-valid values are “1y”, “2y”, “5y”, “10y”, “ytd”, “max”</p>
-</section>
-<section id="id16">
-<h3>Returns:<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per dividend, indexed by ex-dividend date (UTC),
-with columns <code class="docutils literal notranslate"><span class="pre">amount</span></code> and <code class="docutils literal notranslate"><span class="pre">currency</span></code>. Empty if no dividends were paid.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>range</strong> (<em>Literal</em><em>[</em><em>'1y'</em><em>, </em><em>'2y'</em><em>, </em><em>'5y'</em><em>, </em><em>'10y'</em><em>, </em><em>'ytd'</em><em>, </em><em>'max'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_splits">
-<span class="sig-name descname"><span class="pre">yahoo_api_splits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'max'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_splits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_splits" title="Link to this definition">¶</a></dt>
-<dd><p>Get the stock split history from Yahoo Finance</p>
-<section id="id17">
-<h3>Args:<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
-<p>range (str): The range of history to retrieve
-valid values are “1y”, “2y”, “5y”, “10y”, “ytd”, “max”</p>
-</section>
-<section id="id18">
-<h3>Returns:<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per split, indexed by split date (UTC), with
-columns <code class="docutils literal notranslate"><span class="pre">numerator</span></code>, <code class="docutils literal notranslate"><span class="pre">denominator</span></code> and <code class="docutils literal notranslate"><span class="pre">splitRatio</span></code> (e.g. “4:1”).
-Empty if the stock never split.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>range</strong> (<em>Literal</em><em>[</em><em>'1y'</em><em>, </em><em>'2y'</em><em>, </em><em>'5y'</em><em>, </em><em>'10y'</em><em>, </em><em>'ytd'</em><em>, </em><em>'max'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_capital_gains">
-<span class="sig-name descname"><span class="pre">yahoo_api_capital_gains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'max'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_capital_gains"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_capital_gains" title="Link to this definition">¶</a></dt>
-<dd><p>Get capital gain distributions from Yahoo Finance (ETFs and mutual funds)</p>
-<section id="id19">
-<h3>Args:<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
-<p>range (str): The range of history to retrieve
-valid values are “1y”, “2y”, “5y”, “10y”, “ytd”, “max”</p>
-</section>
-<section id="id20">
-<h3>Returns:<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per distribution, indexed by date (UTC), with
-columns <code class="docutils literal notranslate"><span class="pre">amount</span></code> and <code class="docutils literal notranslate"><span class="pre">currency</span></code>. Empty for most stocks.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>range</strong> (<em>Literal</em><em>[</em><em>'1y'</em><em>, </em><em>'2y'</em><em>, </em><em>'5y'</em><em>, </em><em>'10y'</em><em>, </em><em>'ytd'</em><em>, </em><em>'max'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_quote_summary">
-<span class="sig-name descname"><span class="pre">yahoo_api_quote_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">modules</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raw'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_quote_summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_quote_summary" title="Link to this definition">¶</a></dt>
-<dd><p>Get one or more modules from Yahoo’s quoteSummary endpoint</p>
-<p>This is the building block for the company, analyst, ownership and fund
-methods. Use it directly to fetch any module listed in
-<code class="docutils literal notranslate"><span class="pre">stockdex.config.QUOTE_SUMMARY_MODULES</span></code>.</p>
-<section id="id21">
-<h3>Args:<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
-<p>modules (str | list): One module name or a list of module names,
-e.g. <code class="docutils literal notranslate"><span class="pre">&quot;financialData&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">[&quot;price&quot;,</span> <span class="pre">&quot;summaryDetail&quot;]</span></code></p>
-<p>format (str): “raw” for numbers and epoch timestamps (default),
-“fmt” for Yahoo’s human readable strings, e.g. “1.2B” or “2026-11-02”</p>
-</section>
-<section id="id22">
-<h3>Returns:<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
-<p>dict: Module name to module data. A requested module that Yahoo does
-not provide for this security is omitted.</p>
-</section>
-<section id="raises">
-<h3>Raises:<a class="headerlink" href="#raises" title="Link to this heading">¶</a></h3>
-<p>ValueError: If a module name is not supported</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>modules</strong> (<em>str</em><em> | </em><em>list</em>)</p></li>
-<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_profile">
-<span class="sig-name descname"><span class="pre">yahoo_api_profile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_profile" title="Link to this definition">¶</a></dt>
-<dd><p>Get the company profile from Yahoo Finance</p>
-<section id="id23">
-<h3>Returns:<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: Address, website, sector, industry, number of employees,
-business summary and governance risk scores, one row per field</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_officers">
-<span class="sig-name descname"><span class="pre">yahoo_api_officers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_officers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_officers" title="Link to this definition">¶</a></dt>
-<dd><p>Get the company’s key executives from Yahoo Finance</p>
-<section id="id24">
-<h3>Returns:<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per officer with name, title, age, year born,
-fiscal year and total pay (raw numbers)</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_market_price">
-<span class="sig-name descname"><span class="pre">yahoo_api_market_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raw'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_market_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_market_price" title="Link to this definition">¶</a></dt>
-<dd><p>Get the current market price block from Yahoo Finance</p>
-<p>Includes regular, pre-market and post-market price and change,
-market state, currency, exchange and market cap.</p>
-<section id="id25">
-<h3>Args:<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
-<p>format (str): “raw” for numbers and timestamps, “fmt” for display strings</p>
-</section>
-<section id="id26">
-<h3>Returns:<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_company_name">
-<span class="sig-name descname"><span class="pre">yahoo_api_company_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_company_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_company_name" title="Link to this definition">¶</a></dt>
-<dd><p>Get the company’s full name from Yahoo Finance</p>
-<section id="id27">
-<h3>Returns:<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
-<p>str: The long name, e.g. “Apple Inc.”, falling back to the short name
-and then the ticker</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_summary_detail">
-<span class="sig-name descname"><span class="pre">yahoo_api_summary_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raw'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_summary_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_summary_detail" title="Link to this definition">¶</a></dt>
-<dd><p>Get the quote summary details from Yahoo Finance</p>
-<p>Includes previous close, open, day and 52-week ranges, volume,
-market cap, beta, trailing and forward P/E, dividend rate and yield,
-and ex-dividend date.</p>
-<section id="id28">
-<h3>Args:<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
-<p>format (str): “raw” for numbers and timestamps, “fmt” for display strings</p>
-</section>
-<section id="id29">
-<h3>Returns:<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_key_statistics">
-<span class="sig-name descname"><span class="pre">yahoo_api_key_statistics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raw'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_key_statistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_key_statistics" title="Link to this definition">¶</a></dt>
-<dd><p>Get key statistics from Yahoo Finance</p>
-<p>Includes enterprise value, forward P/E, PEG, price/book, shares
-outstanding and float, short interest, insider and institutional
-ownership, book value, last split and fiscal year dates.</p>
-<section id="id30">
-<h3>Args:<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
-<p>format (str): “raw” for numbers and timestamps, “fmt” for display strings</p>
-</section>
-<section id="id31">
-<h3>Returns:<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_financial_data">
-<span class="sig-name descname"><span class="pre">yahoo_api_financial_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raw'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_financial_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_financial_data" title="Link to this definition">¶</a></dt>
-<dd><p>Get financial data and analyst price targets from Yahoo Finance</p>
-<p>Includes current price, analyst target high/low/mean/median,
-recommendation, revenue, margins, cash flow, debt, return on equity
-and growth rates.</p>
-<section id="id32">
-<h3>Args:<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h3>
-<p>format (str): “raw” for numbers, “fmt” for display strings</p>
-</section>
-<section id="id33">
-<h3>Returns:<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'fmt'</em><em>, </em><em>'raw'</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_calendar_events">
-<span class="sig-name descname"><span class="pre">yahoo_api_calendar_events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_calendar_events"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_calendar_events" title="Link to this definition">¶</a></dt>
-<dd><p>Get upcoming earnings and dividend dates from Yahoo Finance</p>
-<section id="id34">
-<h3>Returns:<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field: next earnings date(s), earnings call
-date, whether the date is an estimate, EPS and revenue estimate
-average/low/high, ex-dividend date and dividend payment date</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_earnings_history">
-<span class="sig-name descname"><span class="pre">yahoo_api_earnings_history</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_earnings_history"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_earnings_history" title="Link to this definition">¶</a></dt>
-<dd><p>Get reported vs estimated EPS for the last four quarters</p>
-<section id="id35">
-<h3>Returns:<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per quarter, oldest first, with <code class="docutils literal notranslate"><span class="pre">quarter</span></code>
-(UTC timestamp), <code class="docutils literal notranslate"><span class="pre">period</span></code> (e.g. “-4q”), <code class="docutils literal notranslate"><span class="pre">epsActual</span></code>,
-<code class="docutils literal notranslate"><span class="pre">epsEstimate</span></code>, <code class="docutils literal notranslate"><span class="pre">epsDifference</span></code>, <code class="docutils literal notranslate"><span class="pre">surprisePercent</span></code> and <code class="docutils literal notranslate"><span class="pre">currency</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_earnings_trend">
-<span class="sig-name descname"><span class="pre">yahoo_api_earnings_trend</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_earnings_trend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_earnings_trend" title="Link to this definition">¶</a></dt>
-<dd><p>Get analyst EPS and revenue estimates, trend and revisions</p>
-<section id="id36">
-<h3>Returns:<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per period (“0q” current quarter, “+1q” next
-quarter, “0y” current year, “+1y” next year, plus long-term growth),
-with <code class="docutils literal notranslate"><span class="pre">endDate</span></code>, <code class="docutils literal notranslate"><span class="pre">growth</span></code> and flattened estimate columns:
-<code class="docutils literal notranslate"><span class="pre">earningsEstimate_*</span></code>, <code class="docutils literal notranslate"><span class="pre">revenueEstimate_*</span></code>, <code class="docutils literal notranslate"><span class="pre">epsTrend_*</span></code> and
-<code class="docutils literal notranslate"><span class="pre">epsRevisions_*</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_recommendation_trend">
-<span class="sig-name descname"><span class="pre">yahoo_api_recommendation_trend</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_recommendation_trend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_recommendation_trend" title="Link to this definition">¶</a></dt>
-<dd><p>Get analyst recommendation counts for the last few months</p>
-<section id="id37">
-<h3>Returns:<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per period (“0m” this month, “-1m” last month,
-…) with <code class="docutils literal notranslate"><span class="pre">strongBuy</span></code>, <code class="docutils literal notranslate"><span class="pre">buy</span></code>, <code class="docutils literal notranslate"><span class="pre">hold</span></code>, <code class="docutils literal notranslate"><span class="pre">sell</span></code> and <code class="docutils literal notranslate"><span class="pre">strongSell</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_upgrades_downgrades">
-<span class="sig-name descname"><span class="pre">yahoo_api_upgrades_downgrades</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_upgrades_downgrades"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_upgrades_downgrades" title="Link to this definition">¶</a></dt>
-<dd><p>Get analyst upgrade and downgrade history</p>
-<section id="id38">
-<h3>Returns:<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per rating action, newest first, with
-<code class="docutils literal notranslate"><span class="pre">epochGradeDate</span></code> (UTC timestamp), <code class="docutils literal notranslate"><span class="pre">firm</span></code>, <code class="docutils literal notranslate"><span class="pre">fromGrade</span></code>,
-<code class="docutils literal notranslate"><span class="pre">toGrade</span></code>, <code class="docutils literal notranslate"><span class="pre">action</span></code> (up, down, main, init, reit) and price target
-changes</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_institutional_holders">
-<span class="sig-name descname"><span class="pre">yahoo_api_institutional_holders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_institutional_holders"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_institutional_holders" title="Link to this definition">¶</a></dt>
-<dd><p>Get the top institutional holders from Yahoo Finance</p>
-<section id="id39">
-<h3>Returns:<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per institution with <code class="docutils literal notranslate"><span class="pre">organization</span></code>,
-<code class="docutils literal notranslate"><span class="pre">reportDate</span></code> (UTC timestamp), <code class="docutils literal notranslate"><span class="pre">pctHeld</span></code>, <code class="docutils literal notranslate"><span class="pre">position</span></code> (shares),
-<code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">pctChange</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_holders">
-<span class="sig-name descname"><span class="pre">yahoo_api_fund_holders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_fund_holders"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_holders" title="Link to this definition">¶</a></dt>
-<dd><p>Get the top mutual fund holders from Yahoo Finance</p>
-<section id="id40">
-<h3>Returns:<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per fund with <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">reportDate</span></code>
-(UTC timestamp), <code class="docutils literal notranslate"><span class="pre">pctHeld</span></code>, <code class="docutils literal notranslate"><span class="pre">position</span></code> (shares), <code class="docutils literal notranslate"><span class="pre">value</span></code> and
-<code class="docutils literal notranslate"><span class="pre">pctChange</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_major_holders">
-<span class="sig-name descname"><span class="pre">yahoo_api_major_holders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_major_holders"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_major_holders" title="Link to this definition">¶</a></dt>
-<dd><p>Get the ownership breakdown from Yahoo Finance</p>
-<section id="id41">
-<h3>Returns:<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field: <code class="docutils literal notranslate"><span class="pre">insidersPercentHeld</span></code>,
-<code class="docutils literal notranslate"><span class="pre">institutionsPercentHeld</span></code>, <code class="docutils literal notranslate"><span class="pre">institutionsFloatPercentHeld</span></code> and
-<code class="docutils literal notranslate"><span class="pre">institutionsCount</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_holders">
-<span class="sig-name descname"><span class="pre">yahoo_api_insider_holders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_insider_holders"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_holders" title="Link to this definition">¶</a></dt>
-<dd><p>Get insiders and their direct holdings from Yahoo Finance</p>
-<section id="id42">
-<h3>Returns:<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per insider with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">relation</span></code>,
-<code class="docutils literal notranslate"><span class="pre">transactionDescription</span></code>, <code class="docutils literal notranslate"><span class="pre">latestTransDate</span></code>, <code class="docutils literal notranslate"><span class="pre">positionDirect</span></code>
-and <code class="docutils literal notranslate"><span class="pre">positionDirectDate</span></code></p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_transactions">
-<span class="sig-name descname"><span class="pre">yahoo_api_insider_transactions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_insider_transactions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_transactions" title="Link to this definition">¶</a></dt>
-<dd><p>Get recent insider transactions from Yahoo Finance</p>
-<section id="id43">
-<h3>Returns:<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per transaction, newest first, with
-<code class="docutils literal notranslate"><span class="pre">filerName</span></code>, <code class="docutils literal notranslate"><span class="pre">filerRelation</span></code>, <code class="docutils literal notranslate"><span class="pre">transactionText</span></code>, <code class="docutils literal notranslate"><span class="pre">startDate</span></code>
-(UTC timestamp), <code class="docutils literal notranslate"><span class="pre">shares</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">ownership</span></code> (“D” direct,
-“I” indirect)</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_purchase_activity">
-<span class="sig-name descname"><span class="pre">yahoo_api_insider_purchase_activity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_insider_purchase_activity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_purchase_activity" title="Link to this definition">¶</a></dt>
-<dd><p>Get the net insider buying and selling summary from Yahoo Finance</p>
-<section id="id44">
-<h3>Returns:<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field for the reporting <code class="docutils literal notranslate"><span class="pre">period</span></code> (e.g.
-“6m”): buy, sell and net transaction counts and shares, percent of
-insider shares, total insider shares held and net institutional
-shares bought</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_sec_filings">
-<span class="sig-name descname"><span class="pre">yahoo_api_sec_filings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_sec_filings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_sec_filings" title="Link to this definition">¶</a></dt>
-<dd><p>Get recent SEC filings from Yahoo Finance (US-listed companies)</p>
-<section id="id45">
-<h3>Returns:<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per filing, newest first, with <code class="docutils literal notranslate"><span class="pre">date</span></code>,
-<code class="docutils literal notranslate"><span class="pre">type</span></code> (e.g. “10-K”, “8-K”), <code class="docutils literal notranslate"><span class="pre">title</span></code> and <code class="docutils literal notranslate"><span class="pre">edgarUrl</span></code>. The
-<code class="docutils literal notranslate"><span class="pre">exhibits</span></code> column holds the filing’s exhibit links.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_top_holdings">
-<span class="sig-name descname"><span class="pre">yahoo_api_fund_top_holdings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_fund_top_holdings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_top_holdings" title="Link to this definition">¶</a></dt>
-<dd><p>Get the top holdings of an ETF or mutual fund</p>
-<section id="id46">
-<h3>Returns:<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per holding with <code class="docutils literal notranslate"><span class="pre">symbol</span></code>, <code class="docutils literal notranslate"><span class="pre">holdingName</span></code>
-and <code class="docutils literal notranslate"><span class="pre">holdingPercent</span></code> (fraction of the fund, e.g. 0.083 = 8.3%).
-Empty for individual stocks.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_sector_weightings">
-<span class="sig-name descname"><span class="pre">yahoo_api_fund_sector_weightings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_fund_sector_weightings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_sector_weightings" title="Link to this definition">¶</a></dt>
-<dd><p>Get the sector weightings of an ETF or mutual fund</p>
-<section id="id47">
-<h3>Returns:<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per sector (e.g. <code class="docutils literal notranslate"><span class="pre">technology</span></code>,
-<code class="docutils literal notranslate"><span class="pre">realestate</span></code>) with a <code class="docutils literal notranslate"><span class="pre">weight</span></code> column (fraction of the fund),
-largest first. Empty for individual stocks.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_asset_allocation">
-<span class="sig-name descname"><span class="pre">yahoo_api_fund_asset_allocation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_fund_asset_allocation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_asset_allocation" title="Link to this definition">¶</a></dt>
-<dd><p>Get the asset class allocation of an ETF or mutual fund</p>
-<section id="id48">
-<h3>Returns:<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per position type (<code class="docutils literal notranslate"><span class="pre">stockPosition</span></code>,
-<code class="docutils literal notranslate"><span class="pre">bondPosition</span></code>, <code class="docutils literal notranslate"><span class="pre">cashPosition</span></code>, <code class="docutils literal notranslate"><span class="pre">preferredPosition</span></code>,
-<code class="docutils literal notranslate"><span class="pre">convertiblePosition</span></code>, <code class="docutils literal notranslate"><span class="pre">otherPosition</span></code>) with the fraction of the
-fund. Empty for individual stocks.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_profile">
-<span class="sig-name descname"><span class="pre">yahoo_api_fund_profile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_fund_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_profile" title="Link to this definition">¶</a></dt>
-<dd><p>Get the profile and fees of an ETF or mutual fund</p>
-<section id="id49">
-<h3>Returns:<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per field: fund <code class="docutils literal notranslate"><span class="pre">family</span></code>, <code class="docutils literal notranslate"><span class="pre">categoryName</span></code>,
-<code class="docutils literal notranslate"><span class="pre">legalType</span></code>, <code class="docutils literal notranslate"><span class="pre">annualReportExpenseRatio</span></code>,
-<code class="docutils literal notranslate"><span class="pre">annualHoldingsTurnover</span></code>, <code class="docutils literal notranslate"><span class="pre">totalNetAssets</span></code> and the category
-averages (suffixed <code class="docutils literal notranslate"><span class="pre">_category</span></code>). Empty for individual stocks.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_performance">
-<span class="sig-name descname"><span class="pre">yahoo_api_fund_performance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_fund_performance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_performance" title="Link to this definition">¶</a></dt>
-<dd><p>Get trailing and annual total returns of an ETF or mutual fund</p>
-<section id="id50">
-<h3>Returns:<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: Rows are periods (<code class="docutils literal notranslate"><span class="pre">ytd</span></code>, <code class="docutils literal notranslate"><span class="pre">oneMonth</span></code>, <code class="docutils literal notranslate"><span class="pre">threeMonth</span></code>,
-<code class="docutils literal notranslate"><span class="pre">oneYear</span></code>, <code class="docutils literal notranslate"><span class="pre">threeYear</span></code>, <code class="docutils literal notranslate"><span class="pre">fiveYear</span></code>, <code class="docutils literal notranslate"><span class="pre">tenYear</span></code>, then calendar
-years such as <code class="docutils literal notranslate"><span class="pre">2025</span></code>), with <code class="docutils literal notranslate"><span class="pre">fund</span></code> and <code class="docutils literal notranslate"><span class="pre">category</span></code> return
-columns as fractions (0.15 = 15%). Empty for individual stocks.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_option_expirations">
-<span class="sig-name descname"><span class="pre">yahoo_api_option_expirations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_option_expirations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_option_expirations" title="Link to this definition">¶</a></dt>
-<dd><p>Get the available option expiration dates</p>
-<section id="id51">
-<h3>Returns:<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
-<p>list: Expiration dates as UTC timestamps, nearest first. Empty if the
-security has no listed options.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_options_chain">
-<span class="sig-name descname"><span class="pre">yahoo_api_options_chain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expiration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">option_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_options_chain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_options_chain" title="Link to this definition">¶</a></dt>
-<dd><p>Get the options chain for one expiration date</p>
-<section id="id52">
-<h3>Args:<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h3>
-<p>expiration (str | datetime | None): Expiration date, e.g.
-“2026-11-20”. Must be one of <code class="docutils literal notranslate"><span class="pre">yahoo_api_option_expirations()</span></code>.
-Default is the nearest expiration.</p>
-<p>option_type (str): “calls”, “puts” or “both” (default)</p>
-</section>
-<section id="id53">
-<h3>Returns:<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per contract with <code class="docutils literal notranslate"><span class="pre">optionType</span></code> (“call” or
-“put”), <code class="docutils literal notranslate"><span class="pre">contractSymbol</span></code>, <code class="docutils literal notranslate"><span class="pre">strike</span></code>, <code class="docutils literal notranslate"><span class="pre">lastPrice</span></code>, <code class="docutils literal notranslate"><span class="pre">bid</span></code>,
-<code class="docutils literal notranslate"><span class="pre">ask</span></code>, <code class="docutils literal notranslate"><span class="pre">change</span></code>, <code class="docutils literal notranslate"><span class="pre">percentChange</span></code>, <code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">openInterest</span></code>,
-<code class="docutils literal notranslate"><span class="pre">impliedVolatility</span></code>, <code class="docutils literal notranslate"><span class="pre">inTheMoney</span></code>, <code class="docutils literal notranslate"><span class="pre">expiration</span></code> and
-<code class="docutils literal notranslate"><span class="pre">lastTradeDate</span></code> (UTC timestamps). Empty if there are no options.</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>expiration</strong> (<em>str</em><em> | </em><em>datetime</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>option_type</strong> (<em>Literal</em><em>[</em><em>'calls'</em><em>, </em><em>'puts'</em><em>, </em><em>'both'</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_quotes">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">yahoo_api_quotes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symbols</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_quotes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_quotes" title="Link to this definition">¶</a></dt>
-<dd><p>Get current quotes for several symbols in one request</p>
-<section id="id54">
-<h3>Args:<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h3>
-<p>symbols (str | list): One symbol or a list, e.g. [“AAPL”, “MSFT”]</p>
-</section>
-<section id="id55">
-<h3>Returns:<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per symbol, indexed by symbol, with price,
-change, volume, market cap, 52-week range, P/E, dividend yield and
-market state. Symbols Yahoo does not recognise are left out.</p>
-</section>
-<section id="id56">
-<h3>Raises:<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
-<p>ValueError: If no symbols are given</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>symbols</strong> (<em>str</em><em> | </em><em>list</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_search">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">yahoo_api_search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_search"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_search" title="Link to this definition">¶</a></dt>
-<dd><p>Search Yahoo Finance for symbols matching a company name or ticker</p>
-<section id="id57">
-<h3>Args:<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h3>
-<p>query (str): Company name or partial symbol, e.g. “apple” or “BMW”
-limit (int): Maximum number of results, 1–50 (default 10)</p>
-</section>
-<section id="id58">
-<h3>Returns:<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: Best match first, with <code class="docutils literal notranslate"><span class="pre">symbol</span></code>, <code class="docutils literal notranslate"><span class="pre">shortname</span></code>,
-<code class="docutils literal notranslate"><span class="pre">longname</span></code>, <code class="docutils literal notranslate"><span class="pre">quoteType</span></code> (EQUITY, ETF, INDEX, …), <code class="docutils literal notranslate"><span class="pre">exchange</span></code>,
-<code class="docutils literal notranslate"><span class="pre">exchDisp</span></code>, <code class="docutils literal notranslate"><span class="pre">sector</span></code> and <code class="docutils literal notranslate"><span class="pre">industry</span></code> where available</p>
-</section>
-<section id="id59">
-<h3>Raises:<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h3>
-<p>ValueError: If the query is empty or the limit is out of range</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>query</strong> (<em>str</em>)</p></li>
-<li><p><strong>limit</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.yahoo_api_similar_symbols">
-<span class="sig-name descname"><span class="pre">yahoo_api_similar_symbols</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.yahoo_api_similar_symbols"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_similar_symbols" title="Link to this definition">¶</a></dt>
-<dd><p>Get symbols Yahoo Finance recommends as similar to this one</p>
-<section id="id60">
-<h3>Returns:<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
-<p>pd.DataFrame: One row per related symbol with <code class="docutils literal notranslate"><span class="pre">symbol</span></code> and a
-relevance <code class="docutils literal notranslate"><span class="pre">score</span></code>, highest first</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>DataFrame</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_income_statement">
-<span class="sig-name descname"><span class="pre">plot_yahoo_api_income_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['TotalRevenue',</span> <span class="pre">'EBITDA',</span> <span class="pre">'TotalExpenses',</span> <span class="pre">'NetIncomeCommonStockholders',</span> <span class="pre">'NetIncome']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.plot_yahoo_api_income_statement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_income_statement" title="Link to this definition">¶</a></dt>
-<dd><p>Plots the income statement for the stock using matplotlib grouped bar chart</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>str</em>) – The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em>) – The start date of the data to retrieve</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em>) – The end date of the data to retrieve</p></li>
-<li><p><strong>group_by</strong> (<em>str</em>) – The group by parameter</p></li>
-<li><p><strong>fields_to_include</strong> (<em>list</em>) – The fields to include in the chart in the x-axis</p></li>
-<li><p><strong>show_plot</strong> (<em>bool</em>) – If the plot should be shown or not.
-If dash is used, this should be set to False
-Default is True (show the plot)</p></li>
-<li><p><strong>Returns</strong></p></li>
-<li><p><strong>----------------</strong></p></li>
-<li><p><strong>Union</strong><strong>[</strong><strong>px.line</strong> (<em>The plotly figure</em>)</p></li>
-<li><p><strong>px.bar</strong><strong>]</strong> (<em>The plotly figure</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>line</em> | <em>bar</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_cash_flow">
-<span class="sig-name descname"><span class="pre">plot_yahoo_api_cash_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['OperatingCashFlow',</span> <span class="pre">'FreeCashFlow']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.plot_yahoo_api_cash_flow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_cash_flow" title="Link to this definition">¶</a></dt>
-<dd><p>Plots the cash flow statement for the stock using matplotlib grouped bar chart</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>str</em>) – The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em>) – The start date of the data to retrieve</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em>) – The end date of the data to retrieve</p></li>
-<li><p><strong>group_by</strong> (<em>str</em>) – The group by parameter</p></li>
-<li><p><strong>fields_to_include</strong> (<em>list</em>) – The fields to include in the chart in the x-axis</p></li>
-<li><p><strong>show_plot</strong> (<em>bool</em>) – If the plot should be shown or not.
-If dash is used, this should be set to False
-Default is True (show the plot)</p></li>
-<li><p><strong>Returns</strong></p></li>
-<li><p><strong>----------------</strong></p></li>
-<li><p><strong>Union</strong><strong>[</strong><strong>px.line</strong> (<em>The plotly figure</em>)</p></li>
-<li><p><strong>px.bar</strong><strong>]</strong> (<em>The plotly figure</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>line</em> | <em>bar</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_balance_sheet">
-<span class="sig-name descname"><span class="pre">plot_yahoo_api_balance_sheet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['TotalAssets',</span> <span class="pre">'TotalDebt']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.plot_yahoo_api_balance_sheet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_balance_sheet" title="Link to this definition">¶</a></dt>
-<dd><p>Plots the balance sheet for the stock using matplotlib grouped bar chart</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>str</em>) – The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em>) – The start date of the data to retrieve</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em>) – The end date of the data to retrieve</p></li>
-<li><p><strong>group_by</strong> (<em>str</em>) – The group by parameter</p></li>
-<li><p><strong>fields_to_include</strong> (<em>list</em>) – The fields to include in the chart in the x-axis</p></li>
-<li><p><strong>show_plot</strong> (<em>bool</em>) – If the plot should be shown or not.
-If dash is used, this should be set to False
-Default is True (show the plot)</p></li>
-<li><p><strong>Returns</strong></p></li>
-<li><p><strong>----------------</strong></p></li>
-<li><p><strong>Union</strong><strong>[</strong><strong>px.line</strong> (<em>The plotly figure</em>)</p></li>
-<li><p><strong>px.bar</strong><strong>]</strong> (<em>The plotly figure</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>line</em> | <em>bar</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_financials">
-<span class="sig-name descname"><span class="pre">plot_yahoo_api_financials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['TotalRevenue',</span> <span class="pre">'EBITDA',</span> <span class="pre">'TotalExpenses',</span> <span class="pre">'NetIncomeCommonStockholders',</span> <span class="pre">'NetIncome']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/yahoo_api_interface.html#YahooAPI.plot_yahoo_api_financials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_financials" title="Link to this definition">¶</a></dt>
-<dd><p>Plots the financials for the stock using matplotlib grouped bar chart</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>str</em>) – The frequency of the data to retrieve
-valid values are “annual”, “quarterly”</p></li>
-<li><p><strong>period1</strong> (<em>datetime</em>) – The start date of the data to retrieve</p></li>
-<li><p><strong>period2</strong> (<em>datetime</em>) – The end date of the data to retrieve</p></li>
-<li><p><strong>group_by</strong> (<em>str</em>) – The group by parameter</p></li>
-<li><p><strong>fields_to_include</strong> (<em>list</em>) – The fields to include in the chart in the x-axis</p></li>
-<li><p><strong>show_plot</strong> (<em>bool</em>) – If the plot should be shown or not.
-If dash is used, this should be set to False
-Default is True (show the plot)</p></li>
-<li><p><strong>Returns</strong></p></li>
-<li><p><strong>----------------</strong></p></li>
-<li><p><strong>Union</strong><strong>[</strong><strong>px.line</strong> (<em>The plotly figure</em>)</p></li>
-<li><p><strong>px.bar</strong><strong>]</strong> (<em>The plotly figure</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>line</em> | <em>bar</em></p>
-</dd>
-</dl>
-</dd></dl>
-
 </dd></dl>
 
 </section>
@@ -1550,8 +452,8 @@ visible in the digrin website for the ticker</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_shares_outstanding">
 <span class="sig-name descname"><span class="pre">plot_digrin_shares_outstanding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_shares_outstanding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_shares_outstanding" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the shares outstanding for the ticker</p>
-<section id="id61">
-<h3>Args:<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
+<section id="args">
+<h3>Args:<a class="headerlink" href="#args" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1559,8 +461,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id62">
-<h3>Returns:<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h3>
+<section id="returns">
+<h3>Returns:<a class="headerlink" href="#returns" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1577,8 +479,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_price">
 <span class="sig-name descname"><span class="pre">plot_digrin_price</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_price"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_price" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the price for the ticker</p>
-<section id="id63">
-<h3>Args:<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h3>
+<section id="id1">
+<h3>Args:<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1586,8 +488,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id64">
-<h3>Returns:<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h3>
+<section id="id2">
+<h3>Returns:<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1604,8 +506,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_dividend">
 <span class="sig-name descname"><span class="pre">plot_digrin_dividend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_dividend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_dividend" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the dividend for the ticker</p>
-<section id="id65">
-<h3>Args:<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
+<section id="id3">
+<h3>Args:<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1613,8 +515,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id66">
-<h3>Returns:<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<h3>Returns:<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1631,8 +533,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_assets_vs_liabilities">
 <span class="sig-name descname"><span class="pre">plot_digrin_assets_vs_liabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_assets_vs_liabilities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_assets_vs_liabilities" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the assets vs liabilities for the ticker</p>
-<section id="id67">
-<h3>Args:<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>Args:<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1640,8 +542,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id68">
-<h3>Returns:<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Returns:<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1658,8 +560,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_free_cash_flow">
 <span class="sig-name descname"><span class="pre">plot_digrin_free_cash_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_free_cash_flow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_free_cash_flow" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the free cash flow for the ticker</p>
-<section id="id69">
-<h3>Args:<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3>Args:<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1667,8 +569,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id70">
-<h3>Returns:<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>Returns:<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1685,8 +587,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_net_income">
 <span class="sig-name descname"><span class="pre">plot_digrin_net_income</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_net_income"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_net_income" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the net income for the ticker</p>
-<section id="id71">
-<h3>Args:<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Args:<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1694,8 +596,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id72">
-<h3>Returns:<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h3>Returns:<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1712,8 +614,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_cash_and_debt">
 <span class="sig-name descname"><span class="pre">plot_digrin_cash_and_debt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_cash_and_debt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_cash_and_debt" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the cash and debt for the ticker</p>
-<section id="id73">
-<h3>Args:<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h3>Args:<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1721,8 +623,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id74">
-<h3>Returns:<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h3>
+<section id="id12">
+<h3>Returns:<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1739,8 +641,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_expenses">
 <span class="sig-name descname"><span class="pre">plot_digrin_expenses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_expenses"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_expenses" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the expenses for the ticker</p>
-<section id="id75">
-<h3>Args:<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Args:<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1748,8 +650,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id76">
-<h3>Returns:<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Returns:<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1766,8 +668,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.digrin_interface.DigrinInterface.plot_digrin_cost_of_revenue">
 <span class="sig-name descname"><span class="pre">plot_digrin_cost_of_revenue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/digrin_interface.html#DigrinInterface.plot_digrin_cost_of_revenue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.digrin_interface.DigrinInterface.plot_digrin_cost_of_revenue" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the cost of revenue for the ticker</p>
-<section id="id77">
-<h3>Args:<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h3>Args:<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>show_plot<span class="classifier">bool</span></dt><dd><p>If the plot should be shown or not.
 If dash is used, this should be set to False
@@ -1775,8 +677,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id78">
-<h3>Returns:<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h3>
+<section id="id16">
+<h3>Returns:<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1807,12 +709,6 @@ Default is True (show the plot)</p>
 </ul>
 </dd>
 </dl>
-<dl class="py property">
-<dt class="sig sig-object py" id="stockdex.macrotrends_interface.MacrotrendsInterface.full_name">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">full_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#stockdex.macrotrends_interface.MacrotrendsInterface.full_name" title="Link to this definition">¶</a></dt>
-<dd><p>Retrieve the full name of the security as a URL slug, e.g. “apple-inc”</p>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="stockdex.macrotrends_interface.MacrotrendsInterface.macrotrends_income_statement">
 <span class="sig-name descname"><span class="pre">macrotrends_income_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/macrotrends_interface.html#MacrotrendsInterface.macrotrends_income_statement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.macrotrends_interface.MacrotrendsInterface.macrotrends_income_statement" title="Link to this definition">¶</a></dt>
@@ -1909,8 +805,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.macrotrends_interface.MacrotrendsInterface.plot_macrotrends_income_statement">
 <span class="sig-name descname"><span class="pre">plot_macrotrends_income_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['Revenue',</span> <span class="pre">'Income</span> <span class="pre">After</span> <span class="pre">Taxes']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/macrotrends_interface.html#MacrotrendsInterface.plot_macrotrends_income_statement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.macrotrends_interface.MacrotrendsInterface.plot_macrotrends_income_statement" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the income statement for the given ticker.</p>
-<section id="id79">
-<h3>Args:<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Args:<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>fields_to_include<span class="classifier">list</span></dt><dd><p>The fields to include in the plot.</p>
 </dd>
@@ -1924,8 +820,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id80">
-<h3>Returns:<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Returns:<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1947,8 +843,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.macrotrends_interface.MacrotrendsInterface.plot_macrotrends_balance_sheet">
 <span class="sig-name descname"><span class="pre">plot_macrotrends_balance_sheet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['Cash</span> <span class="pre">On</span> <span class="pre">Hand',</span> <span class="pre">'Total</span> <span class="pre">Assets',</span> <span class="pre">'Total</span> <span class="pre">Liabilities']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/macrotrends_interface.html#MacrotrendsInterface.plot_macrotrends_balance_sheet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.macrotrends_interface.MacrotrendsInterface.plot_macrotrends_balance_sheet" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the balance sheet for the given ticker.</p>
-<section id="id81">
-<h3>Args:<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h3>Args:<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>fields_to_include<span class="classifier">list</span></dt><dd><p>The fields to include in the plot.</p>
 </dd>
@@ -1962,8 +858,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id82">
-<h3>Returns:<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h3>
+<section id="id20">
+<h3>Returns:<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -1985,8 +881,8 @@ Default is True (show the plot)</p>
 <dt class="sig sig-object py" id="stockdex.macrotrends_interface.MacrotrendsInterface.plot_macrotrends_cash_flow">
 <span class="sig-name descname"><span class="pre">plot_macrotrends_cash_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields_to_include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['Net</span> <span class="pre">Income/Loss',</span> <span class="pre">'Common</span> <span class="pre">Stock</span> <span class="pre">Dividends</span> <span class="pre">Paid',</span> <span class="pre">'Net</span> <span class="pre">Long-Term</span> <span class="pre">Debt']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'timeframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/macrotrends_interface.html#MacrotrendsInterface.plot_macrotrends_cash_flow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.macrotrends_interface.MacrotrendsInterface.plot_macrotrends_cash_flow" title="Link to this definition">¶</a></dt>
 <dd><p>Plot the cash flow statement for the given ticker.</p>
-<section id="id83">
-<h3>Args:<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
+<section id="id21">
+<h3>Args:<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>fields_to_include<span class="classifier">list</span></dt><dd><p>The fields to include in the plot.</p>
 </dd>
@@ -2000,8 +896,8 @@ Default is True (show the plot)</p>
 </dd>
 </dl>
 </section>
-<section id="id84">
-<h3>Returns:<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h3>
+<section id="id22">
+<h3>Returns:<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
 <p>Union[px.line, px.bar]: The plotly figure</p>
 </section>
 <dl class="field-list simple">
@@ -2285,8 +1181,8 @@ shows the exchange ticker (e.g. <code class="docutils literal notranslate"><span
 - Fund domicile
 - Legal structure
 - Replication</p>
-<section id="id85">
-<h3>Returns:<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h3>
+<section id="id23">
+<h3>Returns:<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
 <p>pd.DataFrame: DataFrame containing the basic information of the ETF</p>
 </section>
 </dd></dl>
@@ -2298,8 +1194,8 @@ shows the exchange ticker (e.g. <code class="docutils literal notranslate"><span
 <p>columns may include:
 - company name
 - shares in percent</p>
-<section id="id86">
-<h3>Returns:<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h3>
+<section id="id24">
+<h3>Returns:<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
 <p>pd.DataFrame: DataFrame containing the holdings of the ETF</p>
 </section>
 </dd></dl>
@@ -2311,8 +1207,8 @@ shows the exchange ticker (e.g. <code class="docutils literal notranslate"><span
 <p>columns may include:
 - country name
 - shares in percent</p>
-<section id="id87">
-<h3>Returns:<a class="headerlink" href="#id87" title="Link to this heading">¶</a></h3>
+<section id="id25">
+<h3>Returns:<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
 <p>pd.DataFrame: DataFrame containing the holdings of the ETF</p>
 </section>
 </dd></dl>
@@ -2324,8 +1220,8 @@ shows the exchange ticker (e.g. <code class="docutils literal notranslate"><span
 <p>columns may include:
 - sector name
 - shares in percent</p>
-<section id="id88">
-<h3>Returns:<a class="headerlink" href="#id88" title="Link to this heading">¶</a></h3>
+<section id="id26">
+<h3>Returns:<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
 <p>pd.DataFrame: DataFrame containing the holdings of the ETF</p>
 </section>
 </dd></dl>
@@ -2341,12 +1237,12 @@ shows the exchange ticker (e.g. <code class="docutils literal notranslate"><span
 <dt class="sig sig-object py" id="stockdex.justetf_interface.JustETF.justetf_quote">
 <span class="sig-name descname"><span class="pre">justetf_quote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">currency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EUR'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/justetf_interface.html#JustETF.justetf_quote"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.justetf_interface.JustETF.justetf_quote" title="Link to this definition">¶</a></dt>
 <dd><p>Get the latest quote of the ETF from justETF’s quote API</p>
-<section id="id89">
-<h3>Args:<a class="headerlink" href="#id89" title="Link to this heading">¶</a></h3>
+<section id="id27">
+<h3>Args:<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
 <p>currency (str): Currency of the quote, e.g. “EUR”, “USD”, “GBP”, “CHF”</p>
 </section>
-<section id="id90">
-<h3>Returns:<a class="headerlink" href="#id90" title="Link to this heading">¶</a></h3>
+<section id="id28">
+<h3>Returns:<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
 <p>pd.DataFrame: One row with the columns in <code class="docutils literal notranslate"><span class="pre">JUSTETF_PRICE_COLUMNS</span></code>:
 <code class="docutils literal notranslate"><span class="pre">price</span></code>, <code class="docutils literal notranslate"><span class="pre">currency</span></code>, <code class="docutils literal notranslate"><span class="pre">date</span></code> (YYYY-MM-DD), <code class="docutils literal notranslate"><span class="pre">time</span></code> (None),
 <code class="docutils literal notranslate"><span class="pre">exchange</span></code>, <code class="docutils literal notranslate"><span class="pre">daily_change</span></code>, <code class="docutils literal notranslate"><span class="pre">daily_change_percent</span></code>,
@@ -2369,48 +1265,6 @@ Prices are numbers, not localized strings.</p>
 </section>
 <section id="charts">
 <h2>Charts<a class="headerlink" href="#charts" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="stockdex.sankey_charts.SankeyCharts">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">stockdex.sankey_charts.</span></span><span class="sig-name descname"><span class="pre">SankeyCharts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/sankey_charts.html#SankeyCharts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.sankey_charts.SankeyCharts" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ticker</strong> (<em>str</em>)</p>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="stockdex.sankey_charts.SankeyCharts.plot_sankey_chart">
-<span class="sig-name descname"><span class="pre">plot_sankey_chart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'annual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period_ago</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/sankey_charts.html#SankeyCharts.plot_sankey_chart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.sankey_charts.SankeyCharts.plot_sankey_chart" title="Link to this definition">¶</a></dt>
-<dd><p>Main function to plot the sankey chart</p>
-<section id="id91">
-<h3>Args:<a class="headerlink" href="#id91" title="Link to this heading">¶</a></h3>
-<dl class="simple">
-<dt>frequency: str</dt><dd><p>The frequency of the data to be used. It can be either “annual” or “quarterly”.
-Default is “annual”</p>
-</dd>
-<dt>period_ago: int</dt><dd><p>The period to go back. Default is 0. if a non zero value, e.g. 3 is provided,
-the data for 3 periods ago will be used (annual or quarterly based on the frequency)</p>
-</dd>
-</dl>
-</section>
-<section id="id92">
-<h3>Returns:<a class="headerlink" href="#id92" title="Link to this heading">¶</a></h3>
-<p>None</p>
-</section>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>frequency</strong> (<em>Literal</em><em>[</em><em>'annual'</em><em>, </em><em>'quarterly'</em><em>]</em>)</p></li>
-<li><p><strong>period_ago</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="stockdex.lib.plot_dataframe">
 <span class="sig-prename descclassname"><span class="pre">stockdex.lib.</span></span><span class="sig-name descname"><span class="pre">plot_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataframe</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">barmode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'group'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logaritmic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">template</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'plotly'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_axis_title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Amount'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_axis_title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Date'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">draw_line_chart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stockdex/lib.html#plot_dataframe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stockdex.lib.plot_dataframe" title="Link to this definition">¶</a></dt>
@@ -2647,60 +1501,6 @@ e.g. a table, header or embedded data block is missing.</p>
 <li><a class="reference internal" href="#stockdex.Ticker"><code class="docutils literal notranslate"><span class="pre">Ticker</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#yahoo-finance">Yahoo Finance</a><ul>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI"><code class="docutils literal notranslate"><span class="pre">YahooAPI</span></code></a><ul>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.today"><code class="docutils literal notranslate"><span class="pre">YahooAPI.today</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.five_years_ago"><code class="docutils literal notranslate"><span class="pre">YahooAPI.five_years_ago</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_price"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_price()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_current_trading_period"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_current_trading_period</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_income_statement"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_income_statement()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_cash_flow"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_cash_flow()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_balance_sheet"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_balance_sheet()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_financials"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_financials()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_valuation_measures"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_valuation_measures()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.build_url"><code class="docutils literal notranslate"><span class="pre">YahooAPI.build_url()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.extract_dataframe"><code class="docutils literal notranslate"><span class="pre">YahooAPI.extract_dataframe()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_dividends"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_dividends()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_splits"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_splits()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_capital_gains"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_capital_gains()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_quote_summary"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_quote_summary()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_profile"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_profile()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_officers"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_officers()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_market_price"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_market_price()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_company_name"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_company_name()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_summary_detail"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_summary_detail()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_key_statistics"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_key_statistics()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_financial_data"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_financial_data()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_calendar_events"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_calendar_events()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_earnings_history"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_earnings_history()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_earnings_trend"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_earnings_trend()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_recommendation_trend"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_recommendation_trend()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_upgrades_downgrades"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_upgrades_downgrades()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_institutional_holders"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_institutional_holders()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_holders"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_fund_holders()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_major_holders"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_major_holders()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_holders"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_insider_holders()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_transactions"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_insider_transactions()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_insider_purchase_activity"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_insider_purchase_activity()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_sec_filings"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_sec_filings()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_top_holdings"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_fund_top_holdings()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_sector_weightings"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_fund_sector_weightings()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_asset_allocation"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_fund_asset_allocation()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_profile"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_fund_profile()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_fund_performance"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_fund_performance()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_option_expirations"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_option_expirations()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_options_chain"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_options_chain()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_quotes"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_quotes()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_search"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_search()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.yahoo_api_similar_symbols"><code class="docutils literal notranslate"><span class="pre">YahooAPI.yahoo_api_similar_symbols()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_income_statement"><code class="docutils literal notranslate"><span class="pre">YahooAPI.plot_yahoo_api_income_statement()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_cash_flow"><code class="docutils literal notranslate"><span class="pre">YahooAPI.plot_yahoo_api_cash_flow()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_balance_sheet"><code class="docutils literal notranslate"><span class="pre">YahooAPI.plot_yahoo_api_balance_sheet()</span></code></a></li>
-<li><a class="reference internal" href="#stockdex.yahoo_api_interface.YahooAPI.plot_yahoo_api_financials"><code class="docutils literal notranslate"><span class="pre">YahooAPI.plot_yahoo_api_financials()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
 <li><a class="reference internal" href="#digrin">Digrin</a><ul>
 <li><a class="reference internal" href="#stockdex.digrin_interface.DigrinInterface"><code class="docutils literal notranslate"><span class="pre">DigrinInterface</span></code></a><ul>
 <li><a class="reference internal" href="#stockdex.digrin_interface.DigrinInterface.digrin_dividend"><code class="docutils literal notranslate"><span class="pre">DigrinInterface.digrin_dividend</span></code></a></li>
@@ -2733,7 +1533,6 @@ e.g. a table, header or embedded data block is missing.</p>
 </li>
 <li><a class="reference internal" href="#macrotrends">Macrotrends</a><ul>
 <li><a class="reference internal" href="#stockdex.macrotrends_interface.MacrotrendsInterface"><code class="docutils literal notranslate"><span class="pre">MacrotrendsInterface</span></code></a><ul>
-<li><a class="reference internal" href="#stockdex.macrotrends_interface.MacrotrendsInterface.full_name"><code class="docutils literal notranslate"><span class="pre">MacrotrendsInterface.full_name</span></code></a></li>
 <li><a class="reference internal" href="#stockdex.macrotrends_interface.MacrotrendsInterface.macrotrends_income_statement"><code class="docutils literal notranslate"><span class="pre">MacrotrendsInterface.macrotrends_income_statement()</span></code></a></li>
 <li><a class="reference internal" href="#stockdex.macrotrends_interface.MacrotrendsInterface.macrotrends_balance_sheet"><code class="docutils literal notranslate"><span class="pre">MacrotrendsInterface.macrotrends_balance_sheet()</span></code></a></li>
 <li><a class="reference internal" href="#stockdex.macrotrends_interface.MacrotrendsInterface.macrotrends_cash_flow"><code class="docutils literal notranslate"><span class="pre">MacrotrendsInterface.macrotrends_cash_flow()</span></code></a></li>
@@ -2787,10 +1586,6 @@ e.g. a table, header or embedded data block is missing.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#charts">Charts</a><ul>
-<li><a class="reference internal" href="#stockdex.sankey_charts.SankeyCharts"><code class="docutils literal notranslate"><span class="pre">SankeyCharts</span></code></a><ul>
-<li><a class="reference internal" href="#stockdex.sankey_charts.SankeyCharts.plot_sankey_chart"><code class="docutils literal notranslate"><span class="pre">SankeyCharts.plot_sankey_chart()</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#stockdex.lib.plot_dataframe"><code class="docutils literal notranslate"><span class="pre">plot_dataframe()</span></code></a></li>
 </ul>
 </li>

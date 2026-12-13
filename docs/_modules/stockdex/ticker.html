@@ -206,7 +206,6 @@
   <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../data_sources.html">Data Sources</a><input aria-label="Toggle navigation of Data Sources" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../readme_files/raw_dataframes/yahoo_api_doc.html">Yahoo Finance (API)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/raw_dataframes/finviz_doc.html">Finviz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/raw_dataframes/digrin_doc.html">Digrin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/raw_dataframes/macrotrends_doc.html">Macrotrends</a></li>
@@ -215,10 +214,8 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../plots_and_figures.html">Plots and figures</a><input aria-label="Toggle navigation of Plots and figures" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/plots_and_figures/macrotrends_plots.html">Macrotrends Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../readme_files/plots_and_figures/yahoo_api_plots.html">Yahoo API Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/plots_and_figures/digrin_plots.html">Digrin Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/plots_and_figures/finviz_plots.html">Finviz Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../readme_files/plots_and_figures/sankey_charts.html">Sankey charts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../readme_files/plots_and_figures/building_dash_apps.html">Building dashboards with multiple plots</a></li>
 </ul>
 </li>
@@ -268,20 +265,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">stockdex.justetf_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">JustETF</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stockdex.macrotrends_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">MacrotrendsInterface</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stockdex.nasdaq_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">NASDAQInterface</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">stockdex.sankey_charts</span><span class="w"> </span><span class="kn">import</span> <span class="n">SankeyCharts</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">stockdex.yahoo_api_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">YahooAPI</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">stockdex.yahoo_web_deprecated</span><span class="w"> </span><span class="kn">import</span> <span class="n">YahooWebDeprecated</span>
 
 
 <div class="viewcode-block" id="Ticker">
 <a class="viewcode-back" href="../../api_reference.html#stockdex.Ticker">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Ticker</span><span class="p">(</span>
-    <span class="n">YahooAPI</span><span class="p">,</span>
-    <span class="n">JustETF</span><span class="p">,</span>
+    <span class="c1"># First base: its __init__ only stores the attributes, so a Ticker can be</span>
+    <span class="c1"># created with either a ticker or an ISIN.</span>
     <span class="n">DigrinInterface</span><span class="p">,</span>
-    <span class="n">YahooWebDeprecated</span><span class="p">,</span>
+    <span class="n">JustETF</span><span class="p">,</span>
     <span class="n">MacrotrendsInterface</span><span class="p">,</span>
-    <span class="n">SankeyCharts</span><span class="p">,</span>
     <span class="n">FinvizInterface</span><span class="p">,</span>
     <span class="n">NASDAQInterface</span><span class="p">,</span>
 <span class="p">):</span>

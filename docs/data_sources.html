@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Yahoo Finance (API)" href="readme_files/raw_dataframes/yahoo_api_doc.html"><link rel="prev" title="Stockdex" href="index.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Finviz" href="readme_files/raw_dataframes/finviz_doc.html"><link rel="prev" title="Stockdex" href="index.html">
         <link rel="prefetch" href="_static/stockdex_logo.png" as="image">
 
     <link rel="shortcut icon" href="_static/stockdex_logo.png"><!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
@@ -207,7 +207,6 @@
   <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Data Sources</a><input aria-label="Toggle navigation of Data Sources" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/yahoo_api_doc.html">Yahoo Finance (API)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/finviz_doc.html">Finviz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/digrin_doc.html">Digrin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/macrotrends_doc.html">Macrotrends</a></li>
@@ -216,10 +215,8 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="plots_and_figures.html">Plots and figures</a><input aria-label="Toggle navigation of Plots and figures" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/macrotrends_plots.html">Macrotrends Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/yahoo_api_plots.html">Yahoo API Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/digrin_plots.html">Digrin Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/finviz_plots.html">Finviz Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/sankey_charts.html">Sankey charts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/building_dash_apps.html">Building dashboards with multiple plots</a></li>
 </ul>
 </li>
@@ -275,7 +272,7 @@
           <section id="data-sources">
 <h1>Data Sources<a class="headerlink" href="#data-sources" title="Link to this heading">¶</a></h1>
 <p>Each data source returns pandas DataFrames. Every method name starts with
-its source, e.g. <code class="docutils literal notranslate"><span class="pre">yahoo_api_income_statement</span></code> or <code class="docutils literal notranslate"><span class="pre">finviz_revenue_by_segment</span></code>.</p>
+its source, e.g. <code class="docutils literal notranslate"><span class="pre">macrotrends_income_statement</span></code> or <code class="docutils literal notranslate"><span class="pre">finviz_revenue_by_segment</span></code>.</p>
 <div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-default">
 <colgroup>
@@ -290,41 +287,29 @@ its source, e.g. <code class="docutils literal notranslate"><span class="pre">ya
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Yahoo Finance</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">yahoo_api_</span></code></p></td>
-<td><p>Prices, statements, valuation, profile, analyst estimates, ownership,
-SEC filings, ETF and fund data, options and search</p></td>
-</tr>
-<tr class="row-odd"><td><p>Digrin</p></td>
+<tr class="row-even"><td><p>Digrin</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">digrin_</span></code></p></td>
 <td><p>Full dividend history, payout ratio, dividend growth rate and
 long-term fundamentals</p></td>
 </tr>
-<tr class="row-even"><td><p>Macrotrends</p></td>
+<tr class="row-odd"><td><p>Macrotrends</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">macrotrends_</span></code></p></td>
 <td><p>Up to 15 years of statements, margins, ratios and revenue</p></td>
 </tr>
-<tr class="row-odd"><td><p>Finviz</p></td>
+<tr class="row-even"><td><p>Finviz</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">finviz_</span></code></p></td>
 <td><p>Insider trades, revenue by segment, region and product, earnings
 history and revisions</p></td>
 </tr>
-<tr class="row-even"><td><p>justETF</p></td>
+<tr class="row-odd"><td><p>justETF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">justetf_</span></code></p></td>
 <td><p>European ETFs by ISIN (needs Chrome, uses Selenium)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">yahoo_web_*</span></code> methods are deprecated. Each still works but emits a
-<code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code> and returns data from its <code class="docutils literal notranslate"><span class="pre">yahoo_api_*</span></code>
-replacement. They will be removed in 2.0; see the <a class="reference internal" href="changelog.html"><span class="doc">Changelog</span></a>.</p>
-</div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="readme_files/raw_dataframes/yahoo_api_doc.html">Yahoo Finance (API)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="readme_files/raw_dataframes/finviz_doc.html">Finviz</a></li>
 <li class="toctree-l1"><a class="reference internal" href="readme_files/raw_dataframes/digrin_doc.html">Digrin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="readme_files/raw_dataframes/macrotrends_doc.html">Macrotrends</a></li>
@@ -338,12 +323,12 @@ replacement. They will be removed in 2.0; see the <a class="reference internal" 
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="readme_files/raw_dataframes/yahoo_api_doc.html">
+          <a class="next-page" href="readme_files/raw_dataframes/finviz_doc.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Yahoo Finance (API)</div>
+                <div class="title">Finviz</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

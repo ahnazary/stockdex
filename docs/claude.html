@@ -207,7 +207,6 @@
   <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="data_sources.html">Data Sources</a><input aria-label="Toggle navigation of Data Sources" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/yahoo_api_doc.html">Yahoo Finance (API)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/finviz_doc.html">Finviz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/digrin_doc.html">Digrin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/raw_dataframes/macrotrends_doc.html">Macrotrends</a></li>
@@ -216,10 +215,8 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="plots_and_figures.html">Plots and figures</a><input aria-label="Toggle navigation of Plots and figures" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/macrotrends_plots.html">Macrotrends Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/yahoo_api_plots.html">Yahoo API Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/digrin_plots.html">Digrin Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/finviz_plots.html">Finviz Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/sankey_charts.html">Sankey charts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="readme_files/plots_and_figures/building_dash_apps.html">Building dashboards with multiple plots</a></li>
 </ul>
 </li>
@@ -275,40 +272,28 @@
           <section id="use-with-claude">
 <h1>Use with Claude<a class="headerlink" href="#use-with-claude" title="Link to this heading">¶</a></h1>
 <p>Stockdex includes a local, read-only <a class="reference external" href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) server, so Claude can look up stock
-data for you. It provides 24 read-only tools:</p>
+data for you. It provides 12 read-only tools:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">search_ticker</span></code>: find ticker symbols for a company name (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_quotes</span></code>: current quotes for up to 20 symbols (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_prices</span></code>: daily open, high, low, close and volume, up to 1 year, or monthly prices going back decades (Yahoo Finance / Digrin)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_financial_statement</span></code>: annual or quarterly income statement, cash flow, balance sheet or financials (EBITDA, EBIT): up to 5 years from Yahoo Finance or about 15 from Macrotrends (Yahoo Finance / Macrotrends)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_prices</span></code>: monthly adjusted and unadjusted closing prices going back decades (Digrin)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_financial_statement</span></code>: annual or quarterly income statement, cash flow or balance sheet, about 15 years (Macrotrends)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_margins_and_ratios</span></code>: gross, operating, EBITDA, pre-tax and net margin history, key financial ratios and revenue history (Macrotrends)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_quarterly_fundamentals</span></code>: long quarterly histories of assets, liabilities, cash, debt, free cash flow, net income, expenses and shares outstanding (Digrin)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_key_statistics</span></code>: market cap, P/E, beta, 52-week range, margins and analyst price targets (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_valuation_history</span></code>: market cap, enterprise value and valuation ratios over time (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_company_profile</span></code>: business summary, sector, executives and related tickers (Yahoo Finance)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_revenue_breakdown</span></code>: annual revenue by business segment, region or product (Finviz)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_analyst_estimates</span></code>: ePS and revenue estimates, recommendations, rating changes and EPS surprises, plus Zacks consensus surprises, quarterly and yearly forecasts, P/E and growth forecasts (Yahoo Finance / Nasdaq)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_analyst_estimates</span></code>: Zacks consensus earnings surprises, quarterly and yearly EPS forecasts, P/E and growth forecasts (Nasdaq)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_earnings_reaction</span></code>: price moves around earnings reports, EPS and revenue surprises, estimate revisions and annual EPS and sales since about 2010 (Finviz)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_earnings_calendar</span></code>: next earnings date, estimates and dividend dates (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_holders</span></code>: institutional and fund holders, ownership breakdown and insider transactions (Yahoo Finance)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_insider_trades</span></code>: recent insider buys and sales with price, shares and value (Finviz)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_sec_filings</span></code>: recent SEC filings with links (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_dividends</span></code>: dividend history (Digrin by default, Yahoo Finance as an alternative or fallback) (Digrin / Yahoo Finance)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_dividends</span></code>: dividend history (Digrin)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_dividend_metrics</span></code>: payout ratio and dividend growth projections, and annual dividend, yield and payout, and ex-dividend dates (Digrin / Finviz)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_splits</span></code>: stock split history (Yahoo Finance / Digrin)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_option_expirations</span></code>: listed option expiration dates (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_options_chain</span></code>: calls and puts for one expiration date (Yahoo Finance)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_splits</span></code>: stock split history (Digrin)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_etf_profile</span></code>: basics, price, top holdings, countries and sectors of a European ETF by ISIN (justETF)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_fund_holdings</span></code>: eTF and fund top holdings, sector weights and asset allocation (Yahoo Finance)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_fund_profile</span></code>: eTF and fund fees, category and performance vs category (Yahoo Finance)</p></li>
 </ul>
-<p>Most data comes from Yahoo Finance. Long statement histories and margins come
-from Macrotrends, long quarterly fundamentals and dividend metrics from Digrin,
-revenue breakdowns, insider trades and earnings reactions from Finviz,
-consensus forecasts from Nasdaq, and European ETF data from justETF.</p>
-<p>The server runs on your computer and needs no API key. Requests go to Yahoo
-Finance, Macrotrends, Digrin, Finviz, Nasdaq and justETF, and results you use in a conversation
-are sent to Claude.</p>
+<p>Statement histories and margins come from Macrotrends, prices, dividends,
+splits and long quarterly fundamentals from Digrin, revenue breakdowns,
+insider trades and earnings reactions from Finviz, consensus forecasts from
+Nasdaq, and European ETF data from justETF.</p>
+<p>The server runs on your computer and needs no API key. Requests go to
+Macrotrends, Digrin, Finviz, Nasdaq and justETF, and results you use in a
+conversation are sent to Claude.</p>
 <section id="claude-desktop-one-click">
 <h2>Claude Desktop (one click)<a class="headerlink" href="#claude-desktop-one-click" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
@@ -329,7 +314,7 @@ use it. It requires <a class="reference external" href="https://docs.astral.sh/u
 </pre></div>
 </div>
 <p>Then ask, for example, <em>“How have Apple’s revenue and net income changed over
-the last five years?”</em></p>
+the last 15 years?”</em></p>
 </section>
 <section id="other-mcp-clients">
 <h2>Other MCP clients<a class="headerlink" href="#other-mcp-clients" title="Link to this heading">¶</a></h2>
@@ -351,7 +336,7 @@ the last five years?”</em></p>
 <h2>Command line<a class="headerlink" href="#command-line" title="Link to this heading">¶</a></h2>
 <p>The same operations are also available as a JSON command-line tool:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>stockdex
-stockdex-claude<span class="w"> </span>prices<span class="w"> </span>AAPL<span class="w"> </span>--range<span class="w"> </span>3mo<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
+stockdex-claude<span class="w"> </span>prices<span class="w"> </span>AAPL<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
 stockdex-claude<span class="w"> </span>financial-statement<span class="w"> </span>AAPL<span class="w"> </span>--statement<span class="w"> </span>cash_flow<span class="w"> </span>--frequency<span class="w"> </span>quarterly
 stockdex-claude<span class="w"> </span>dividends<span class="w"> </span>KO
 </pre></div>
@@ -360,34 +345,27 @@ stockdex-claude<span class="w"> </span>dividends<span class="w"> </span>KO
 <section id="arguments-and-limits">
 <h2>Arguments and limits<a class="headerlink" href="#arguments-and-limits" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Tickers</strong> use Yahoo symbols, e.g. <code class="docutils literal notranslate"><span class="pre">AAPL</span></code>, <code class="docutils literal notranslate"><span class="pre">BRK-B</span></code>, <code class="docutils literal notranslate"><span class="pre">BMW.DE</span></code>,
-<code class="docutils literal notranslate"><span class="pre">^GSPC</span></code> or <code class="docutils literal notranslate"><span class="pre">GC=F</span></code>.</p></li>
+<li><p><strong>Tickers</strong> are plain exchange symbols, e.g. <code class="docutils literal notranslate"><span class="pre">AAPL</span></code> or <code class="docutils literal notranslate"><span class="pre">MSFT</span></code>. Most
+providers cover US listings best. <code class="docutils literal notranslate"><span class="pre">get_etf_profile</span></code> takes an ISIN instead.</p></li>
 <li><p><strong>limit</strong> sets how many rows come back (1–500, default 20, newest first).
 Output is also capped at 256 KiB.</p></li>
-<li><p><strong>Datasets</strong>: tools such as <code class="docutils literal notranslate"><span class="pre">get_key_statistics</span></code> and <code class="docutils literal notranslate"><span class="pre">get_holders</span></code>
-take a <code class="docutils literal notranslate"><span class="pre">dataset</span></code> argument that selects one view; each tool lists its
-allowed values and default.</p></li>
-<li><p><strong>Dividends</strong> use <code class="docutils literal notranslate"><span class="pre">source</span></code> <code class="docutils literal notranslate"><span class="pre">digrin</span></code> (default), <code class="docutils literal notranslate"><span class="pre">yahoo</span></code> or <code class="docutils literal notranslate"><span class="pre">auto</span></code>
-(Digrin, falling back to Yahoo Finance).</p></li>
-<li><p><strong>Prices</strong> use <code class="docutils literal notranslate"><span class="pre">range</span></code> <code class="docutils literal notranslate"><span class="pre">1mo</span></code> (default), <code class="docutils literal notranslate"><span class="pre">3mo</span></code>, <code class="docutils literal notranslate"><span class="pre">6mo</span></code> or <code class="docutils literal notranslate"><span class="pre">1y</span></code> at a
-daily interval. These are historical bars, not real-time quotes.</p></li>
-<li><p><strong>Financial statements</strong> (<code class="docutils literal notranslate"><span class="pre">get_financial_statement</span></code>):</p>
+<li><p><strong>Datasets</strong>: tools such as <code class="docutils literal notranslate"><span class="pre">get_margins_and_ratios</span></code> and
+<code class="docutils literal notranslate"><span class="pre">get_dividend_metrics</span></code> take a <code class="docutils literal notranslate"><span class="pre">dataset</span></code> argument that selects one view;
+each tool lists its allowed values and default.</p></li>
+<li><p><strong>Prices</strong> are monthly closes from Digrin. These are historical values, not
+real-time quotes.</p></li>
+<li><p><strong>Financial statements</strong> (<code class="docutils literal notranslate"><span class="pre">get_financial_statement</span></code>, Macrotrends):</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">statement</span></code> is <code class="docutils literal notranslate"><span class="pre">income_statement</span></code> (default), <code class="docutils literal notranslate"><span class="pre">cash_flow</span></code> or
 <code class="docutils literal notranslate"><span class="pre">balance_sheet</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code> is <code class="docutils literal notranslate"><span class="pre">annual</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">quarterly</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">start_date</span></code> and <code class="docutils literal notranslate"><span class="pre">end_date</span></code> are <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>; the end date is
 exclusive.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">source=&quot;yahoo&quot;</span></code> (default): the window can be at most five years.
-<code class="docutils literal notranslate"><span class="pre">metrics</span></code> takes up to 20 names from <code class="docutils literal notranslate"><span class="pre">stockdex/config.py</span></code> without a
-prefix, e.g. <code class="docutils literal notranslate"><span class="pre">TotalRevenue</span></code>, and output columns have an <code class="docutils literal notranslate"><span class="pre">annual</span></code> or
-<code class="docutils literal notranslate"><span class="pre">quarterly</span></code> prefix, e.g. <code class="docutils literal notranslate"><span class="pre">annualTotalRevenue</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">source=&quot;macrotrends&quot;</span></code>: about 15 years, with no window limit.
-<code class="docutils literal notranslate"><span class="pre">metrics</span></code> takes up to 20 Macrotrends row names, e.g. <code class="docutils literal notranslate"><span class="pre">Revenue</span></code> or
-<code class="docutils literal notranslate"><span class="pre">Net</span> <span class="pre">Income</span></code> (case-insensitive), and output columns are those names
-without a prefix. Amounts are in millions of the reporting currency, but
-per-share figures such as EPS and ratios are not scaled: an EPS of
-<code class="docutils literal notranslate"><span class="pre">7.46</span></code> is 7.46 per share.</p></li>
+<li><p>About 15 years of history. <code class="docutils literal notranslate"><span class="pre">metrics</span></code> takes up to 20 Macrotrends row
+names, e.g. <code class="docutils literal notranslate"><span class="pre">Revenue</span></code> or <code class="docutils literal notranslate"><span class="pre">Net</span> <span class="pre">Income</span></code> (case-insensitive), and output
+columns are those names. Amounts are in millions of the reporting
+currency, but per-share figures such as EPS and ratios are not scaled: an
+EPS of <code class="docutils literal notranslate"><span class="pre">7.46</span></code> is 7.46 per share.</p></li>
 </ul>
 </li>
 </ul>
@@ -403,23 +381,22 @@ per-share figures such as EPS and ratios are not scaled: an EPS of
 <li><p><code class="docutils literal notranslate"><span class="pre">busy</span></code>: another request is still running.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rate_limited</span></code>: the provider asked to slow down.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">provider_blocked</span></code>: the website refused the request, usually because of
-bot protection. Try another <code class="docutils literal notranslate"><span class="pre">source</span></code> or try later.</p></li>
+bot protection. Try again later.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">layout_changed</span></code>: a scraped page no longer has the expected structure.
 This says nothing about the value itself.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">network_error</span></code>, <code class="docutils literal notranslate"><span class="pre">no_data</span></code>, <code class="docutils literal notranslate"><span class="pre">provider_schema_error</span></code> or
 <code class="docutils literal notranslate"><span class="pre">provider_error</span></code>.</p></li>
-<li><p>Yahoo Finance statement values are raw provider numbers with <strong>unknown
-currency and units</strong>. Macrotrends units are described above.</p></li>
+<li><p>Check the units each tool states. Macrotrends statement units are
+described above.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">null</span></code> means the value is missing, not zero.</p></li>
-<li><p>Fractions are not percentages: a yield or margin of <code class="docutils literal notranslate"><span class="pre">0.031</span></code> is 3.1%.</p></li>
 <li><p>Only one provider request runs at a time. Respect provider rate limits and
 terms of use.</p></li>
 <li><p>The data isn’t guaranteed to be accurate and is not investment advice.</p></li>
 <li><p>Stockdex is an independent, unofficial project and is not affiliated with,
-endorsed by, or sponsored by Yahoo, Nasdaq, Digrin, Macrotrends, JustETF,
-Finviz or any other data provider. Data
-belongs to its providers; you are responsible for following their terms of
-use. Intended for personal, research and educational use only.</p></li>
+endorsed by, or sponsored by Nasdaq, Digrin, Macrotrends, justETF, Finviz or
+any other data provider. Data belongs to its providers; you are responsible
+for following their terms of use. Intended for personal, research and
+educational use only.</p></li>
 </ul>
 </section>
 </section>
