@@ -17,13 +17,6 @@ Ticker
 .. autoclass:: stockdex.Ticker
    :no-members:
 
-Yahoo Finance
--------------
-
-.. autoclass:: stockdex.yahoo_api_interface.YahooAPI
-   :members:
-   :exclude-members: get_response
-
 Digrin
 ------
 
@@ -50,9 +43,6 @@ justETF
 
 Charts
 ------
-
-.. autoclass:: stockdex.sankey_charts.SankeyCharts
-   :members:
 
 .. autofunction:: stockdex.lib.plot_dataframe
 

@@ -4,18 +4,14 @@ from stockdex.finviz_interface import FinvizInterface
 from stockdex.justetf_interface import JustETF
 from stockdex.macrotrends_interface import MacrotrendsInterface
 from stockdex.nasdaq_interface import NASDAQInterface
-from stockdex.sankey_charts import SankeyCharts
-from stockdex.yahoo_api_interface import YahooAPI
-from stockdex.yahoo_web_deprecated import YahooWebDeprecated
 
 
 class Ticker(
-    YahooAPI,
-    JustETF,
+    # First base: its __init__ only stores the attributes, so a Ticker can be
+    # created with either a ticker or an ISIN.
     DigrinInterface,
-    YahooWebDeprecated,
+    JustETF,
     MacrotrendsInterface,
-    SankeyCharts,
     FinvizInterface,
     NASDAQInterface,
 ):

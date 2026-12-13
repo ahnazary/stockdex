@@ -16,40 +16,10 @@ from stockdex.lib import get_user_agent
 
 class TickerBase:
     session = requests.Session(impersonate="chrome110")
-    request_headers = {
-        "User-Agent": get_user_agent(),
-        "Accept": "application/json, text/javascript, */*; q=0.01",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://finance.yahoo.com/",
-        "Origin": "https://finance.yahoo.com",
-        "Connection": "keep-alive",
-    }
-    _yahoo_crumb: Union[str, None] = None
 
-    def _get_yahoo_crumb(self) -> str:
-        try:
-            self.session.get("https://fc.yahoo.com", timeout=10, allow_redirects=True)
-            response = self.session.get(
-                "https://query1.finance.yahoo.com/v1/test/getcrumb",
-                timeout=10,
-                allow_redirects=True,
-            )
-        except requests.exceptions.RequestException:
-            # Keep transport failures typed so callers can tell them apart.
-            raise
-        crumb = response.text.strip()
-        if response.status_code == 429 or "Too Many Requests" in crumb:
-            raise RateLimitError(
-                "https://query1.finance.yahoo.com/v1/test/getcrumb",
-                response.headers.get("Retry-After"),
-            )
-        if crumb == "" or "<html>" in crumb:
-            raise RuntimeError("Invalid crumb received")
-        return crumb
-
-    # Timestamp of last non-Yahoo request to throttle external API calls
+    # Timestamp of the last request, to throttle calls to the data sources
     _last_external_request_time: float = 0.0
-    _external_request_delay: float = 5.0  # seconds between non-Yahoo requests
+    _external_request_delay: float = 5.0  # seconds between requests
     # How often to retry an HTTP 403 (bot protection) and how long to wait
     forbidden_retries: int = 5
     forbidden_retry_delay: float = 10.0
@@ -61,31 +31,14 @@ class TickerBase:
         ``headers`` are merged into the default headers, e.g.
         ``{"Accept": "application/json"}`` for JSON APIs that also serve XML.
         """
-        is_yahoo = "yahoo.com" in url
-        extra_headers = headers or {}
+        # Throttle requests to avoid rate limiting
+        elapsed = time.time() - TickerBase._last_external_request_time
+        if elapsed < self._external_request_delay:
+            time.sleep(self._external_request_delay - elapsed)
+        headers = {"User-Agent": get_user_agent(), **(headers or {})}
 
-        if is_yahoo:
-            if self._yahoo_crumb is None:
-                self._yahoo_crumb = self._get_yahoo_crumb()
-            params = {"crumb": self._yahoo_crumb}
-            headers = {**self.request_headers, **extra_headers}
-        else:
-            # Throttle non-Yahoo requests to avoid rate limiting
-            elapsed = time.time() - TickerBase._last_external_request_time
-            if elapsed < self._external_request_delay:
-                time.sleep(self._external_request_delay - elapsed)
-            params = {}
-            headers = {"User-Agent": get_user_agent(), **extra_headers}
-
-        response = self.session.get(
-            url,
-            headers=headers,
-            timeout=RESPONSE_TIMEOUT,
-            params=params,
-        )
-
-        if not is_yahoo:
-            TickerBase._last_external_request_time = time.time()
+        response = self.session.get(url, headers=headers, timeout=RESPONSE_TIMEOUT)
+        TickerBase._last_external_request_time = time.time()
 
         if response.status_code == 200:
             return response
@@ -99,13 +52,9 @@ class TickerBase:
             for _ in range(self.forbidden_retries):
                 time.sleep(self.forbidden_retry_delay)
                 response = self.session.get(
-                    url,
-                    headers=headers,
-                    timeout=RESPONSE_TIMEOUT,
-                    params=params,
+                    url, headers=headers, timeout=RESPONSE_TIMEOUT
                 )
-                if not is_yahoo:
-                    TickerBase._last_external_request_time = time.time()
+                TickerBase._last_external_request_time = time.time()
                 if response.status_code == 200:
                     return response
                 if response.status_code == 429:

@@ -3,7 +3,7 @@ Stockdex
 
 .. rst-class:: lead
 
-   Financial data from Yahoo Finance, Digrin, Finviz, Macrotrends and justETF
+   Financial data from Digrin, Finviz, Macrotrends, Nasdaq and justETF
    as pandas DataFrames and Plotly figures, in one ``Ticker`` object.
 
 .. image:: https://badge.fury.io/py/stockdex.svg
@@ -54,12 +54,12 @@ Quick start
 
    ticker = Ticker(ticker="NVDA")
 
-   income = ticker.yahoo_api_income_statement(frequency="quarterly")
-   prices = ticker.yahoo_api_price(range="1y", dataGranularity="1d")
+   income = ticker.macrotrends_income_statement(frequency="quarterly")
+   prices = ticker.digrin_price
    dividends = ticker.digrin_dividend
-   ticker.plot_yahoo_api_income_statement()
+   ticker.plot_macrotrends_income_statement()
 
-Every method name starts with its data source, e.g. ``yahoo_api_*`` or
+Every method name starts with its data source, e.g. ``macrotrends_*`` or
 ``finviz_*``, so you always know where the numbers come from.
 
 Data sources
@@ -67,13 +67,6 @@ Data sources
 
 .. grid:: 1 2 2 3
    :gutter: 3
-
-   .. grid-item-card:: Yahoo Finance
-      :link: readme_files/raw_dataframes/yahoo_api_doc
-      :link-type: doc
-
-      Prices, statements, valuation, profile, analyst estimates, holders,
-      SEC filings, funds, options and search.
 
    .. grid-item-card:: Digrin
       :link: readme_files/raw_dataframes/digrin_doc
@@ -119,24 +112,16 @@ Plots
       Bar and line charts for statements, dividends and cash flow, with
       ``show_plot=False`` to get the figure back.
 
-   .. grid-item-card:: Sankey and dashboards
-      :link: readme_files/plots_and_figures/sankey_charts
-      :link-type: doc
-
-      Cash-flow Sankey charts and multi-plot Dash apps.
-
 Disclaimer
 ----------
 
 Stockdex is an independent, unofficial open-source project. It is **not
-affiliated with, endorsed by, or sponsored by Yahoo, Nasdaq, Digrin,
-Macrotrends, JustETF, Finviz** or any other data provider it supports. All
-product names, trademarks and registered trademarks (including "Yahoo" and
-"Yahoo Finance") belong to their respective owners and are used here only to
+affiliated with, endorsed by, or sponsored by Nasdaq, Digrin, Macrotrends,
+justETF, Finviz** or any other data provider it supports. All product names
+and trademarks belong to their respective owners and are used here only to
 identify the data sources.
 
 Stockdex does not host, store or redistribute any data. All data belongs to its
 respective providers, and you are responsible for complying with each
-provider's terms of use (e.g. `Yahoo's Terms of Service
-<https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html>`_). Stockdex is
-intended for personal, research and educational use only.
+provider's terms of use. Stockdex is intended for personal, research and
+educational use only.

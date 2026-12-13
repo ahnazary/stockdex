@@ -1,8 +1,8 @@
 {
   "name": "stockdex",
   "displayName": "Stockdex",
-  "version": "1.6.0",
-  "description": "Read-only stock data for Claude: prices, quotes, financial statements, margins and ratios, valuation, analyst estimates, earnings reactions, revenue breakdowns, holders and insider trades, SEC filings, dividends, splits, options and funds from Yahoo Finance, Macrotrends, Digrin and Finviz.",
+  "version": "2.0.0",
+  "description": "Read-only stock data for Claude: monthly prices, financial statements, margins and ratios, analyst estimates, earnings reactions, revenue breakdowns, insider trades, dividends, splits and European ETF profiles from Macrotrends, Digrin, Finviz, Nasdaq and justETF.",
   "author": {
     "name": "Amir Nazary",
     "url": "https://github.com/ahnazary"
@@ -13,7 +13,6 @@
   "keywords": [
     "stocks",
     "finance",
-    "yahoo-finance",
     "macrotrends",
     "finviz",
     "dividends",

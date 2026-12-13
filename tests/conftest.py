@@ -2,7 +2,7 @@
 Conftest for test serialization.
 
 Ensures tests run one at a time to avoid rate limiting from external APIs
-(digrin, justetf, macrotrends, yahoo, finviz, nasdaq).
+(digrin, justetf, macrotrends, finviz, nasdaq).
 """
 
 import os

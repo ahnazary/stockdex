@@ -38,7 +38,6 @@ def test_tool_names_and_descriptions(tools):
         assert any(
             source in tool.description
             for source in (
-                "Yahoo Finance",
                 "Digrin",
                 "Macrotrends",
                 "Finviz",

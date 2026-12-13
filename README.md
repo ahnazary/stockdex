@@ -20,13 +20,13 @@ Stockdex is a Python package that provides a simple interface to get financial d
 
 ## Advantages of `Stockdex` over similar packages
 
-- **Various data sources**: `Stockdex` provides data from Yahoo Finance and other sources like Digrin, Finviz, Macrotrends and JustETF (for EU ETFs).
+- **Various data sources**: `Stockdex` provides data from Digrin, Finviz, Macrotrends, Nasdaq and JustETF (for EU ETFs).
 
 - **Historical data**: `Stockdex` provides a wide time range of data, e.g. Digrin and Macrotrends sources provide historical data in a span of years.
 
 - **Numerous data categories**: `Stockdex` provides financials criteria including financial statements, earnings, dividends, stock splits, list of key executives, major shareholders and more.
 
-- **Plotting**: `Stockdex` plots financial data as bar, line and Sankey charts, and multiple plots can be combined in a Dash app.
+- **Plotting**: `Stockdex` plots financial data as bar and line charts, and multiple plots can be combined in a Dash app.
 
 <br />
 
@@ -44,12 +44,12 @@ A quick check that the package works:
 from stockdex import Ticker
 
 ticker = Ticker(ticker="NVDA")
-result = ticker.yahoo_api_income_statement(frequency='quarterly')
+result = ticker.macrotrends_income_statement(frequency='quarterly')
 ```
 
 ## Use with Claude
 
-Stockdex ships a local, read-only MCP server with 24 tools so Claude can fetch prices, financial statements, margins, dividends, insider trades, earnings reactions, analyst forecasts, European ETF profiles and more for you.
+Stockdex ships a local, read-only MCP server with 12 tools so Claude can fetch prices, financial statements, margins, dividends, insider trades, earnings reactions, analyst forecasts, European ETF profiles and more for you.
 
 - **Claude Desktop**: download `stockdex.mcpb` from the [latest release](https://github.com/ahnazary/stockdex/releases/latest) and double-click it.
 - **Claude Code**: install the plugin, which requires [uv](https://docs.astral.sh/uv/):
@@ -65,9 +65,9 @@ See [Use with Claude](https://ahnazary.github.io/stockdex/claude.html) for argum
 
 ## Disclaimer
 
-Stockdex is an independent, unofficial open-source project. It is **not affiliated with, endorsed by, or sponsored by Yahoo, Nasdaq, Digrin, Macrotrends, JustETF, Finviz** or any other data provider it supports. All product names, trademarks and registered trademarks (including "Yahoo" and "Yahoo Finance") belong to their respective owners and are used here only to identify the data sources.
+Stockdex is an independent, unofficial open-source project. It is **not affiliated with, endorsed by, or sponsored by Nasdaq, Digrin, Macrotrends, JustETF, Finviz** or any other data provider it supports. All product names, trademarks and registered trademarks belong to their respective owners and are used here only to identify the data sources.
 
-Stockdex does not host, store or redistribute any data. All data belongs to its respective providers, and you are responsible for complying with each provider's terms of use (e.g. [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)). Stockdex is intended for personal, research and educational use only.
+Stockdex does not host, store or redistribute any data. All data belongs to its respective providers, and you are responsible for complying with each provider's terms of use. Stockdex is intended for personal, research and educational use only.
 
 ## License
 

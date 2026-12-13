@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from curl_cffi.requests.exceptions import RequestException
 
-from stockdex import Ticker, config
+from stockdex import Ticker
 from stockdex.exceptions import (
     LayoutChangedError,
     NoDataError,
@@ -24,27 +24,9 @@ from stockdex.exceptions import (
 
 MAX_BYTES = 256 * 1024
 MAX_ROWS = 500
-PRICE_RANGES = ("1mo", "3mo", "6mo", "1y")
-PRICE_SOURCES = ("yahoo", "digrin")
-SPLIT_SOURCES = ("yahoo", "digrin")
-STATEMENTS = ("income_statement", "cash_flow", "balance_sheet", "financials")
-STATEMENT_SOURCES = ("yahoo", "macrotrends")
-VALUATION_FREQUENCIES = ("annual", "quarterly", "trailing")
-DIVIDEND_SOURCES = ("digrin", "yahoo", "auto")
-OPTION_TYPES = ("calls", "puts", "both")
-MAX_QUOTE_SYMBOLS = 20
-DEFAULT_METRICS = {
-    "income_statement": ["TotalRevenue", "NetIncome", "BasicEPS"],
-    "cash_flow": ["OperatingCashFlow", "FreeCashFlow", "CapitalExpenditure"],
-    "balance_sheet": [
-        "TotalAssets",
-        "TotalLiabilitiesNetMinorityInterest",
-        "StockholdersEquity",
-    ],
-    "financials": ["EBITDA", "EBIT", "NormalizedEBITDA"],
-}
-# Macrotrends row names differ from Yahoo's; these defaults match the
-# statement pages and the Stockdex plot defaults.
+STATEMENTS = ("income_statement", "cash_flow", "balance_sheet")
+# Macrotrends row names; these defaults match the statement pages and the
+# Stockdex plot defaults.
 MACROTRENDS_DEFAULT_METRICS = {
     "income_statement": ["Revenue", "Net Income", "EPS - Earnings Per Share"],
     "cash_flow": [
@@ -73,7 +55,8 @@ _SOURCES.update(
     revenue_breakdown="finviz", insiders="finviz", earnings_reaction="finviz"
 )
 _SOURCES.update(etf_profile="justetf", nasdaq_estimates="nasdaq")
-_SOURCES.update(fundamentals="digrin")
+_SOURCES.update(fundamentals="digrin", prices="digrin", splits="digrin")
+_SOURCES.update(financial_statement="macrotrends", dividend_metrics="digrin")
 # Dividend metrics: dataset -> (source, method). Digrin projections are
 # estimates of future dividends at a fixed growth rate, not history.
 DIVIDEND_METRICS = {
@@ -176,43 +159,6 @@ FORBIDDEN_RETRIES = 1
 FORBIDDEN_RETRY_DELAY = 2.0
 # Optional "^" prefix for indices (^GSPC) and "=" for futures/FX (GC=F, EURUSD=X).
 _SYMBOL = re.compile(r"\^?[A-Z0-9]+(?:[.=-][A-Z0-9]+)*", re.ASCII)
-# Placeholder Yahoo parsers emit when a field is absent from the response.
-_UNAVAILABLE = "Data Not Available"
-# Company names and partial tickers accepted by search: letters, digits,
-# spaces and common punctuation in names, no URLs or control characters.
-_SEARCH_QUERY = re.compile(r"[\w .,&'^=()/-]{1,64}")
-MAX_SEARCH_RESULTS = 25
-# Yahoo datasets exposed through StockdexAdapter.get_dataset.
-# "record" methods return one value per field; "table" methods return rows.
-YAHOO_DATASETS = {
-    "profile": ("yahoo_api_profile", "record"),
-    "officers": ("yahoo_api_officers", "table"),
-    "market_price": ("yahoo_api_market_price", "record"),
-    "summary": ("yahoo_api_summary_detail", "record"),
-    "key_statistics": ("yahoo_api_key_statistics", "record"),
-    "financial_data": ("yahoo_api_financial_data", "record"),
-    "earnings_calendar": ("yahoo_api_calendar_events", "record"),
-    "earnings_history": ("yahoo_api_earnings_history", "table"),
-    "estimates": ("yahoo_api_earnings_trend", "table"),
-    "recommendations": ("yahoo_api_recommendation_trend", "table"),
-    "upgrades_downgrades": ("yahoo_api_upgrades_downgrades", "table"),
-    "institutional_holders": ("yahoo_api_institutional_holders", "table"),
-    "fund_holders": ("yahoo_api_fund_holders", "table"),
-    "ownership_breakdown": ("yahoo_api_major_holders", "record"),
-    "insiders": ("yahoo_api_insider_holders", "table"),
-    "insider_transactions": ("yahoo_api_insider_transactions", "table"),
-    "insider_activity": ("yahoo_api_insider_purchase_activity", "record"),
-    "sec_filings": ("yahoo_api_sec_filings", "table"),
-    "fund_top_holdings": ("yahoo_api_fund_top_holdings", "table"),
-    "fund_sectors": ("yahoo_api_fund_sector_weightings", "table"),
-    "fund_asset_allocation": ("yahoo_api_fund_asset_allocation", "record"),
-    "fund_profile": ("yahoo_api_fund_profile", "record"),
-    "fund_performance": ("yahoo_api_fund_performance", "table"),
-    "similar_symbols": ("yahoo_api_similar_symbols", "table"),
-    "trading_hours": ("yahoo_api_current_trading_period", "sessions"),
-    "capital_gains": ("yahoo_api_capital_gains", "events"),
-    "option_expirations": ("yahoo_api_option_expirations", "dates"),
-}
 _AMOUNT = re.compile(
     r"(?P<amount>[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
     r"\s+(?P<currency>[A-Z]{3})(?:\s*\([+-]?\d+(?:\.\d+)?%\))?"
@@ -253,14 +199,6 @@ def _date(value):
         return date.fromisoformat(value)
     except ValueError as error:
         raise InputError("Invalid calendar date.") from error
-
-
-def _years_before(value, years):
-    # February 29 maps to February 28 in non-leap years.
-    try:
-        return value.replace(year=value.year - years)
-    except ValueError:
-        return value.replace(year=value.year - years, day=28)
 
 
 _MONEY = re.compile(r"(?P<sign>-)?\$?(?P<number>-?[\d,]*\.?\d+)(?P<unit>[KMBT])?")
@@ -344,12 +282,6 @@ def _text(value):
     return text or None
 
 
-def _attribute(provider, name, *args):
-    """A provider method's result, or a property's value."""
-    value = getattr(provider, name)
-    return value(*args) if callable(value) else value
-
-
 def _digrin_amount(value):
     """'383.3 billion' -> 383300000000.0; '-', '?' and 'N/A' -> None."""
     text = _text(value)
@@ -390,15 +322,12 @@ class StockdexAdapter:
             provider.forbidden_retry_delay = FORBIDDEN_RETRY_DELAY
         return provider
 
-    def get_prices(self, ticker, range="1mo", limit=20, source="yahoo"):
+    def get_prices(self, ticker, limit=20):
         """
-        Price history. ``source="yahoo"`` (default): daily bars for ``range``.
-        ``source="digrin"``: one adjusted and one unadjusted price per month
-        since listing (decades for older stocks); ``range`` is ignored.
+        Monthly price history from Digrin: one split-adjusted and one
+        unadjusted price per month since listing, newest first.
         """
-        return self._request(
-            "prices", ticker, {"range": range, "limit": limit, "source": source}
-        )
+        return self._request("prices", ticker, {"limit": limit})
 
     def get_financial_statement(
         self,
@@ -409,14 +338,11 @@ class StockdexAdapter:
         end_date=None,
         metrics=None,
         limit=20,
-        source="yahoo",
     ):
         """
-        Income statement, cash flow or balance sheet.
+        Income statement, cash flow or balance sheet from Macrotrends.
 
-        ``source="yahoo"`` (default) covers up to five years and uses Yahoo
-        metric names such as ``TotalRevenue``. ``source="macrotrends"`` covers
-        up to about 15 years and uses Macrotrends row names such as
+        Covers up to about 15 years and uses Macrotrends row names such as
         ``Revenue``; values are in millions of the reporting currency.
         """
         return self._request(
@@ -429,7 +355,6 @@ class StockdexAdapter:
                 "end_date": end_date,
                 "metrics": metrics,
                 "limit": limit,
-                "source": source,
             },
         )
 
@@ -474,16 +399,13 @@ class StockdexAdapter:
             "earnings_reaction", ticker, {"dataset": dataset, "limit": limit}
         )
 
-    def get_dividends(self, ticker, limit=20, source="digrin"):
-        """
-        Dividend history. ``source`` is "digrin" (default), "yahoo", or
-        "auto" (Digrin first, Yahoo if Digrin is rate limited or unavailable).
-        """
-        return self._request("dividends", ticker, {"limit": limit, "source": source})
+    def get_dividends(self, ticker, limit=20):
+        """Dividend history from Digrin, newest first."""
+        return self._request("dividends", ticker, {"limit": limit})
 
-    def get_splits(self, ticker, limit=20, source="yahoo"):
-        """Stock split history from Yahoo Finance or Digrin, newest first."""
-        return self._request("splits", ticker, {"limit": limit, "source": source})
+    def get_splits(self, ticker, limit=20):
+        """Stock split history from Digrin, newest first."""
+        return self._request("splits", ticker, {"limit": limit})
 
     def get_etf_profile(self, isin, dataset="basics", currency="EUR", limit=100):
         """
@@ -501,16 +423,11 @@ class StockdexAdapter:
             {"dataset": dataset, "currency": currency, "limit": limit},
         )
 
-    def get_analyst_estimates(self, ticker, dataset="estimates", limit=None):
-        """
-        Analyst data from Yahoo Finance (YAHOO_DATASETS) or, for the
-        NASDAQ_DATASETS names, from Nasdaq (Zacks consensus).
-        """
-        if isinstance(dataset, str) and dataset in NASDAQ_DATASETS:
-            return self._request(
-                "nasdaq_estimates", ticker, {"dataset": dataset, "limit": limit}
-            )
-        return self.get_dataset(ticker, dataset, limit=limit)
+    def get_analyst_estimates(self, ticker, dataset="earnings_surprise", limit=None):
+        """Analyst data from Nasdaq (Zacks consensus), see NASDAQ_DATASETS."""
+        return self._request(
+            "nasdaq_estimates", ticker, {"dataset": dataset, "limit": limit}
+        )
 
     def get_quarterly_fundamentals(
         self, ticker, dataset="assets_liabilities", limit=20
@@ -520,55 +437,16 @@ class StockdexAdapter:
             "fundamentals", ticker, {"dataset": dataset, "limit": limit}
         )
 
-    def get_options_chain(self, ticker, expiration=None, option_type="both", limit=100):
-        """Options chain for one expiration (nearest by default)."""
-        return self._request(
-            "options",
-            ticker,
-            {"expiration": expiration, "option_type": option_type, "limit": limit},
-        )
-
-    def get_quotes(self, symbols):
-        """Current quotes for up to 20 symbols in one request."""
-        return self._request("quotes", None, {"symbols": symbols})
-
-    def get_valuation_history(self, ticker, frequency="quarterly", limit=20):
-        """Market cap, enterprise value and valuation ratios over time."""
-        return self._request(
-            "valuation", ticker, {"frequency": frequency, "limit": limit}
-        )
-
-    def search(self, query, limit=10):
-        """Find Yahoo Finance symbols for a company name or partial ticker."""
-        return self._request("search", None, {"query": query, "limit": limit})
-
-    def get_dataset(self, ticker, dataset, limit=None):
-        """
-        One Yahoo Finance dataset from YAHOO_DATASETS, e.g. "profile".
-
-        Record datasets return ``field``/``value`` rows and by default every
-        field; table datasets return their rows, 20 by default.
-        """
-        return self._request("dataset", ticker, {"dataset": dataset, "limit": limit})
-
     @staticmethod
     def _requested_source(operation, parameters, default):
         """The provider a request asks for, before its parameters are validated"""
-        if operation == "financial_statement":
-            return {"macrotrends": "macrotrends"}.get(parameters.get("source"), default)
         if operation == "dividend_metrics":
             dataset = parameters.get("dataset")
             if isinstance(dataset, str) and dataset in DIVIDEND_METRICS:
                 return DIVIDEND_METRICS[dataset][0]
-        if operation in ("prices", "splits"):
-            return {"digrin": "digrin"}.get(parameters.get("source"), default)
         return default
 
     def _validate(self, operation, ticker, parameters):
-        if operation == "search":
-            return self._validate_search(parameters)
-        if operation == "quotes":
-            return self._validate_quotes(parameters)
         if operation == "etf_profile":
             return self._validate_etf(ticker, parameters)
         if (
@@ -582,14 +460,6 @@ class StockdexAdapter:
             raise InputError(
                 "Use a ticker symbol, e.g. AAPL, BRK-B, BMW.DE, ^GSPC or GC=F; not a URL."
             )
-        if operation == "dataset":
-            if parameters["dataset"] not in YAHOO_DATASETS:
-                raise InputError(
-                    "dataset must be one of: " + ", ".join(sorted(YAHOO_DATASETS))
-                )
-            if parameters["limit"] is None:
-                kind = YAHOO_DATASETS[parameters["dataset"]][1]
-                parameters["limit"] = MAX_ROWS if kind == "record" else 20
         if operation == "nasdaq_estimates":
             if parameters["dataset"] not in NASDAQ_DATASETS:
                 raise InputError(
@@ -633,82 +503,14 @@ class StockdexAdapter:
             or not 1 <= parameters["limit"] <= MAX_ROWS
         ):
             raise InputError("limit must be an integer from 1 to 500.")
-        if operation == "dividends":
-            if parameters.get("source", "digrin") not in DIVIDEND_SOURCES:
-                raise InputError("source must be digrin, yahoo or auto.")
-            parameters.setdefault("source", "digrin")
-        if operation == "options":
-            if parameters["option_type"] not in OPTION_TYPES:
-                raise InputError("option_type must be calls, puts or both.")
-            if parameters["expiration"] is not None:
-                parameters["expiration"] = _date(parameters["expiration"]).isoformat()
-        if operation == "valuation":
-            if parameters["frequency"] not in VALUATION_FREQUENCIES:
-                raise InputError("frequency must be annual, quarterly or trailing.")
-        if operation == "prices":
-            if parameters["range"] not in PRICE_RANGES:
-                raise InputError("range must be 1mo, 3mo, 6mo or 1y.")
-            if parameters.setdefault("source", "yahoo") not in PRICE_SOURCES:
-                raise InputError("source must be yahoo or digrin.")
-            parameters["interval"] = "1mo" if parameters["source"] == "digrin" else "1d"
-        if operation == "splits":
-            if parameters.setdefault("source", "yahoo") not in SPLIT_SOURCES:
-                raise InputError("source must be yahoo or digrin.")
         if operation == "financial_statement":
-            statement = parameters["statement"]
-            if statement not in STATEMENTS:
-                raise InputError("Unsupported financial statement.")
+            if parameters["statement"] not in STATEMENTS:
+                raise InputError(
+                    "statement must be income_statement, cash_flow or balance_sheet."
+                )
             if parameters["frequency"] not in ("annual", "quarterly"):
                 raise InputError("frequency must be annual or quarterly.")
-            source = parameters.setdefault("source", "yahoo")
-            if source not in STATEMENT_SOURCES:
-                raise InputError("source must be yahoo or macrotrends.")
-            if source == "macrotrends":
-                if statement not in MACROTRENDS_DEFAULT_METRICS:
-                    raise InputError(
-                        "Macrotrends has income_statement, cash_flow and "
-                        "balance_sheet; use source=yahoo for financials."
-                    )
-                self._validate_macrotrends_statement(parameters)
-                return ticker
-            today = self._clock().date()
-            end = (
-                _date(parameters["end_date"])
-                if parameters["end_date"] is not None
-                else today
-            )
-            if end.year <= 5:
-                raise InputError("End date must allow a five-year lookback.")
-            start = (
-                _date(parameters["start_date"])
-                if parameters["start_date"] is not None
-                else _years_before(end, 5)
-            )
-            if end > today or not _years_before(end, 5) <= start < end:
-                raise InputError(
-                    "Use an increasing date window of at most five years, ending no later than today."
-                )
-            parameters.update(start_date=start.isoformat(), end_date=end.isoformat())
-            metrics = parameters["metrics"]
-            if metrics is None:
-                metrics = DEFAULT_METRICS[statement][:]
-            allowed = {
-                "income_statement": config.INCOME_STATEMENT_COLUMNS,
-                "cash_flow": config.CASH_FLOW_COLUMNS,
-                "balance_sheet": config.BALANCE_SHEET_COLUMNS,
-                "financials": config.FINANCIALS_COLUMNS,
-            }[statement]
-            if (
-                not isinstance(metrics, list)
-                or not 1 <= len(metrics) <= 20
-                or any(not isinstance(m, str) or m not in allowed for m in metrics)
-            ):
-                raise InputError(
-                    "Select 1–20 metric names from the statement's Stockdex config columns (without a frequency prefix)."
-                )
-            if len(set(metrics)) != len(metrics):
-                raise InputError("Metric names must be unique.")
-            parameters["metrics"] = metrics
+            self._validate_macrotrends_statement(parameters)
         return ticker
 
     @staticmethod
@@ -732,59 +534,13 @@ class StockdexAdapter:
             raise InputError("limit must be an integer from 1 to 500.")
         return isin.strip().upper()
 
-    @staticmethod
-    def _validate_quotes(parameters):
-        symbols = parameters["symbols"]
-        if isinstance(symbols, str):
-            symbols = [symbols]
-        if not isinstance(symbols, list) or not 1 <= len(symbols) <= MAX_QUOTE_SYMBOLS:
-            raise InputError(
-                f"symbols must be a list of 1 to {MAX_QUOTE_SYMBOLS} ticker symbols."
-            )
-        cleaned = []
-        for symbol in symbols:
-            if (
-                not isinstance(symbol, str)
-                or not symbol.isascii()
-                or not 1 <= len(symbol) <= 20
-                or not _SYMBOL.fullmatch(symbol.upper())
-            ):
-                raise InputError(
-                    "Each symbol must be a ticker such as AAPL, BMW.DE or ^GSPC."
-                )
-            if symbol.upper() not in cleaned:
-                cleaned.append(symbol.upper())
-        parameters["symbols"] = cleaned
-        parameters["limit"] = len(cleaned)
-        return None
-
-    @staticmethod
-    def _validate_search(parameters):
-        query = parameters["query"]
-        if (
-            not isinstance(query, str)
-            or "://" in query
-            or any(not ch.isprintable() for ch in query)
-            or not _SEARCH_QUERY.fullmatch(query.strip())
-        ):
-            raise InputError(
-                "query must be a company name or ticker of 1–64 characters, not a URL."
-            )
-        parameters["query"] = " ".join(query.split())
-        limit = parameters["limit"]
-        if type(limit) is not int or not 1 <= limit <= MAX_SEARCH_RESULTS:
-            raise InputError(
-                f"limit must be an integer from 1 to {MAX_SEARCH_RESULTS}."
-            )
-        return None
-
     def _request(self, operation, ticker, parameters):
         result = {
             "schema_version": "1.0",
             "ok": False,
             "operation": operation,
             "ticker": None,
-            "source": _SOURCES.get(operation, "yahoo_api"),
+            "source": _SOURCES[operation],
             "retrieved_at": None,
             "parameters": {},
             "columns": [],
@@ -803,16 +559,8 @@ class StockdexAdapter:
             )
             symbol = self._validate(operation, ticker, parameters)
             result.update(ticker=symbol, parameters=parameters)
-            if operation == "financial_statement":
-                result["source"] = {"macrotrends": "macrotrends"}.get(
-                    parameters["source"], "yahoo_api"
-                )
             if operation == "dividend_metrics":
                 result["source"] = DIVIDEND_METRICS[parameters["dataset"]][0]
-            if operation in ("prices", "splits"):
-                result["source"] = {"digrin": "digrin"}.get(
-                    parameters["source"], "yahoo_api"
-                )
             # Nonblocking admission prevents an unbounded queue of waiting requests.
             if not _PROVIDER_LOCK.acquire(blocking=False):
                 result["error"] = {
@@ -821,20 +569,11 @@ class StockdexAdapter:
                 }
                 return result
             try:
-                if operation == "search":
-                    frame = self._search(parameters)
-                elif operation == "quotes":
-                    frame = self._quotes(parameters)
-                else:
-                    provider = self._provider(symbol, isin=operation == "etf_profile")
-                    frame = self._fetch(
-                        provider, operation, parameters, result["warnings"]
-                    )
+                provider = self._provider(symbol, isin=operation == "etf_profile")
+                frame = self._fetch(provider, operation, parameters, result["warnings"])
             finally:
                 _PROVIDER_LOCK.release()
             result["retrieved_at"] = self._clock().isoformat()
-            if operation in ("dividends", "financial_statement"):
-                result["source"] = frame.attrs.get("source", result["source"])
             if frame.empty:
                 raise NoDataError()
             if not frame.columns.is_unique:
@@ -899,85 +638,10 @@ class StockdexAdapter:
         return result
 
     def _fetch(self, provider, operation, parameters, warnings):
-        if operation == "prices" and parameters["source"] == "digrin":
-            return self._digrin_prices(provider, warnings)
         if operation == "prices":
-            frame = provider.yahoo_api_price(
-                range=parameters["range"], dataGranularity="1d"
-            ).copy()
-            if frame.empty:
-                return frame
-            required = {
-                "timestamp",
-                "open",
-                "high",
-                "low",
-                "close",
-                "volume",
-                "currency",
-            }
-            if not required.issubset(frame.columns):
-                raise ValueError("Missing price columns")
-            # Yahoo returns no timestamps for symbols without bars in the range.
-            if frame["timestamp"].astype(str).eq(_UNAVAILABLE).all():
-                raise NoDataError()
-            frame["timestamp"] = pd.to_datetime(
-                frame["timestamp"], utc=True, errors="coerce"
-            )
-            if frame["timestamp"].isna().any():
-                raise ValueError("Missing price timestamps")
-            for column in ("open", "high", "low", "close", "volume"):
-                frame[column] = pd.to_numeric(frame[column], errors="raise")
-            warnings.append(
-                "Historical daily bars, not a real-time quote. Timestamps are UTC; exchange timezone metadata is separate."
-            )
-            return frame.sort_values("timestamp", ascending=False, kind="stable")
+            return self._digrin_prices(provider, warnings)
         if operation == "financial_statement":
-            if parameters.get("source") == "macrotrends":
-                return self._macrotrends_statement(provider, parameters, warnings)
-            methods = {
-                "income_statement": provider.yahoo_api_income_statement,
-                "cash_flow": provider.yahoo_api_cash_flow,
-                "balance_sheet": provider.yahoo_api_balance_sheet,
-                "financials": getattr(provider, "yahoo_api_financials", None),
-            }
-            frame = methods[parameters["statement"]](
-                frequency=parameters["frequency"],
-                format="raw",
-                period1=datetime.combine(
-                    _date(parameters["start_date"]), datetime.min.time(), timezone.utc
-                ),
-                period2=datetime.combine(
-                    _date(parameters["end_date"]), datetime.min.time(), timezone.utc
-                ),
-            ).copy()
-            if frame.empty:
-                return frame
-            columns = [parameters["frequency"] + m for m in parameters["metrics"]]
-            missing = [c for c in columns if c not in frame.columns]
-            if len(missing) == len(columns):
-                raise NoDataError()
-            if missing:
-                warnings.append(
-                    "Unavailable metrics returned as null: " + ", ".join(missing)
-                )
-            frame = frame.reindex(columns=columns)
-            for column in columns:
-                frame[column] = pd.to_numeric(frame[column], errors="raise")
-            dates = pd.to_datetime(frame.index, errors="raise")
-            if dates.isna().any():
-                raise ValueError("Missing statement dates")
-            frame.insert(0, "date", dates.strftime("%Y-%m-%d"))
-            frame = frame[
-                (frame["date"] >= parameters["start_date"])
-                & (frame["date"] < parameters["end_date"])
-            ]
-            warnings.append(
-                "Raw provider values; currency/units are not supplied by this interface. Do not assume all metrics are monetary. End date is exclusive."
-            )
-            return frame.sort_values("date", ascending=False, kind="stable")
-        if operation == "dataset":
-            return self._dataset(provider, parameters["dataset"])
+            return self._macrotrends_statement(provider, parameters, warnings)
         if operation == "margins":
             return self._margins(provider, parameters["dataset"], warnings)
         if operation == "dividend_metrics":
@@ -994,165 +658,9 @@ class StockdexAdapter:
             return self._nasdaq_estimates(provider, parameters["dataset"], warnings)
         if operation == "fundamentals":
             return self._digrin_fundamentals(provider, parameters["dataset"], warnings)
-        if operation == "splits" and parameters["source"] == "digrin":
-            return self._digrin_splits(provider)
         if operation == "splits":
-            return self._events(provider.yahoo_api_splits(), "split_date")
-        if operation == "options":
-            return self._options(provider, parameters)
-        if operation == "valuation":
-            frame = provider.yahoo_api_valuation_measures(
-                frequency=parameters["frequency"], format="raw"
-            )
-            if frame.empty:
-                return frame
-            prefix = parameters["frequency"]
-            frame = frame.rename(
-                columns=lambda c: c[len(prefix) :] if c.startswith(prefix) else c
-            )
-            frame = frame.apply(pd.to_numeric, errors="coerce")
-            frame.insert(0, "date", pd.to_datetime(frame.index).strftime("%Y-%m-%d"))
-            warnings.append(
-                "Raw provider values. Market cap and enterprise value are in the "
-                "trading currency; ratios are unitless."
-            )
-            return frame.sort_values("date", ascending=False).reset_index(drop=True)
-        return self._dividends_with_source(provider, parameters, warnings)
-
-    def _dividends_with_source(self, provider, parameters, warnings):
-        source = parameters.get("source", "digrin")
-        if source == "yahoo":
-            return self._yahoo_dividends(provider)
-        try:
-            frame = self._dividends(provider.digrin_dividend, warnings)
-        except (RateLimitError, RequestException, ValueError, RuntimeError):
-            if source != "auto":
-                raise
-            frame = pd.DataFrame()
-        if frame.empty and source == "auto":
-            warnings.append(
-                "Digrin was unavailable or empty; dividends come from Yahoo Finance."
-            )
-            return self._yahoo_dividends(provider)
-        frame.attrs["source"] = "digrin"
-        return frame
-
-    def _yahoo_dividends(self, provider):
-        frame = self._events(provider.yahoo_api_dividends(), "ex_dividend_date")
-        frame.attrs["source"] = "yahoo_api"
-        return frame
-
-    @staticmethod
-    def _events(frame, date_column):
-        if frame.empty:
-            return frame
-        frame = frame.rename_axis(date_column).reset_index()
-        frame[date_column] = pd.to_datetime(frame[date_column], utc=True).dt.strftime(
-            "%Y-%m-%d"
-        )
-        return frame.sort_values(date_column, ascending=False).reset_index(drop=True)
-
-    @staticmethod
-    def _options(provider, parameters):
-        frame = provider.yahoo_api_options_chain(
-            expiration=parameters["expiration"],
-            option_type=parameters["option_type"],
-        )
-        if frame.empty:
-            return frame
-        keep = [
-            "optionType",
-            "contractSymbol",
-            "strike",
-            "lastPrice",
-            "bid",
-            "ask",
-            "change",
-            "percentChange",
-            "volume",
-            "openInterest",
-            "impliedVolatility",
-            "inTheMoney",
-            "expiration",
-            "lastTradeDate",
-            "currency",
-        ]
-        return frame[[c for c in keep if c in frame]].reset_index(drop=True)
-
-    def _quotes(self, parameters):
-        quotes = getattr(self._ticker_factory, "yahoo_api_quotes", None)
-        if quotes is None:
-            quotes = Ticker.yahoo_api_quotes
-        frame = quotes(parameters["symbols"])
-        if frame.empty:
-            return frame
-        keep = [
-            "shortName",
-            "quoteType",
-            "currency",
-            "exchange",
-            "marketState",
-            "regularMarketPrice",
-            "regularMarketChange",
-            "regularMarketChangePercent",
-            "regularMarketVolume",
-            "regularMarketTime",
-            "marketCap",
-            "fiftyTwoWeekLow",
-            "fiftyTwoWeekHigh",
-            "trailingPE",
-            "forwardPE",
-            "dividendYield",
-        ]
-        frame = frame[[c for c in keep if c in frame]]
-        return frame.rename_axis("symbol").reset_index()
-
-    def _search(self, parameters):
-        search = getattr(self._ticker_factory, "yahoo_api_search", None)
-        if search is None:
-            search = Ticker.yahoo_api_search
-        return search(parameters["query"], limit=parameters["limit"])
-
-    @staticmethod
-    def _dataset(provider, dataset):
-        method, kind = YAHOO_DATASETS[dataset]
-        value = _attribute(provider, method)
-        if kind == "dates":
-            return pd.DataFrame(
-                {"expiration": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in value]}
-            )
-        frame = value
-        if frame.empty:
-            return frame
-        if kind == "sessions":
-            # Field x session -> one row per session, times in UTC.
-            rows = []
-            for session in frame.columns:
-                column = frame[session]
-                rows.append(
-                    {
-                        "session": str(session),
-                        "start": pd.Timestamp(column["start"])
-                        .tz_localize("UTC")
-                        .isoformat(),
-                        "end": pd.Timestamp(column["end"])
-                        .tz_localize("UTC")
-                        .isoformat(),
-                        "timezone": column.get("timezone"),
-                        "gmt_offset_seconds": column.get("gmtoffset"),
-                    }
-                )
-            return pd.DataFrame(rows)
-        if kind == "events":
-            return StockdexAdapter._events(frame, "date")
-        if kind == "record":
-            frame = frame.iloc[:, :1].copy()
-            frame.columns = ["value"]
-            return frame.rename_axis("field").reset_index()
-        if not isinstance(frame.index, pd.RangeIndex):
-            name = frame.index.name or "key"
-            frame = frame.rename_axis(name).reset_index()
-        return frame.reset_index(drop=True)
+            return self._digrin_splits(provider)
+        return self._dividends(provider.digrin_dividend, warnings)
 
     @staticmethod
     def _etf_profile(provider, parameters, warnings):
@@ -1423,7 +931,7 @@ class StockdexAdapter:
         frame = methods[parameters["statement"]](frequency=parameters["frequency"])
         if frame.empty:
             return frame
-        # Field x period -> one row per period, matching the Yahoo layout.
+        # Field x period -> one row per period, newest first.
         by_name = {str(name).strip().casefold(): name for name in frame.index}
         wanted = parameters["metrics"]
         found = [by_name.get(m.casefold()) for m in wanted]
@@ -1548,7 +1056,7 @@ class StockdexAdapter:
             return out.sort_values("fiscal_year", ascending=False).reset_index(
                 drop=True
             )
-        # summary: one record as field/value rows, like the Yahoo record datasets
+        # summary: one record as field/value rows
         names = {
             "lastClose": "last_close",
             "dividendExDate": "next_ex_dividend_date",
